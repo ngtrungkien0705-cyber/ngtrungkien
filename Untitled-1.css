@@ -1,0 +1,1981 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AURUM – Studio thiết kế và phát triển kỹ thuật số cao cấp. Chúng tôi kiến tạo trải nghiệm số đẳng cấp thế giới." />
+  <meta name="keywords" content="thiết kế web, UI/UX, branding, digital studio, luxury design" />
+  <meta property="og:title" content="AURUM – Digital Excellence Studio" />
+  <meta property="og:description" content="Studio thiết kế và phát triển kỹ thuật số cao cấp" />
+  <title>AURUM – Digital Excellence Studio</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    /* ===========================
+       CSS VARIABLES & RESET
+    =========================== */
+    :root {
+      --bg: #0a0a0a;
+      --bg-2: #111111;
+      --bg-3: #181818;
+      --surface: #1c1c1c;
+      --surface-2: #232323;
+      --gold: #c9a84c;
+      --gold-light: #e2c47a;
+      --gold-dim: rgba(201,168,76,0.15);
+      --white: #f5f0e8;
+      --white-2: #d4cfc6;
+      --gray: #888880;
+      --gray-dim: rgba(136,136,128,0.2);
+      --accent-blue: #4a90d9;
+      --gradient-gold: linear-gradient(135deg, #c9a84c 0%, #e2c47a 50%, #a87c2a 100%);
+      --gradient-dark: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%);
+      --radius: 14px;
+      --radius-sm: 8px;
+      --shadow: 0 20px 60px rgba(0,0,0,0.5);
+      --shadow-gold: 0 0 40px rgba(201,168,76,0.2);
+      --transition: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      --font-display: 'Cormorant Garamond', serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+
+    /* Light mode */
+    [data-theme="light"] {
+      --bg: #f5f0e8;
+      --bg-2: #ede8df;
+      --bg-3: #e5dfd5;
+      --surface: #ffffff;
+      --surface-2: #f9f6f1;
+      --white: #1a1a1a;
+      --white-2: #444440;
+      --gray: #666660;
+      --gray-dim: rgba(100,100,96,0.15);
+      --gradient-dark: linear-gradient(135deg, #ede8df 0%, #e0dbd1 100%);
+      --shadow: 0 20px 60px rgba(0,0,0,0.12);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+      transition: background 0.5s, color 0.5s;
+    }
+
+    ::selection { background: var(--gold); color: #000; }
+
+    img { max-width: 100%; display: block; }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* ===========================
+       SCROLLBAR
+    =========================== */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+    /* ===========================
+       LOADING SCREEN
+    =========================== */
+    #loader {
+      position: fixed; inset: 0;
+      background: #0a0a0a;
+      z-index: 10000;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 24px;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+    #loader.hidden { opacity: 0; visibility: hidden; }
+
+    .loader-logo {
+      font-family: var(--font-display);
+      font-size: 3rem;
+      font-weight: 300;
+      letter-spacing: 0.4em;
+      background: var(--gradient-gold);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: loaderPulse 1.5s ease-in-out infinite;
+    }
+    .loader-bar {
+      width: 200px; height: 1px;
+      background: var(--gray-dim);
+      position: relative; overflow: hidden;
+    }
+    .loader-bar::after {
+      content: '';
+      position: absolute; left: -100%; top: 0;
+      width: 100%; height: 100%;
+      background: var(--gradient-gold);
+      animation: loaderSlide 1.5s ease-in-out infinite;
+    }
+    @keyframes loaderPulse { 0%,100%{opacity:0.5} 50%{opacity:1} }
+    @keyframes loaderSlide { 0%{left:-100%} 100%{left:100%} }
+
+    /* ===========================
+       CUSTOM CURSOR
+    =========================== */
+    .cursor {
+      width: 10px; height: 10px;
+      background: var(--gold);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transition: transform 0.15s ease, opacity 0.3s;
+      transform: translate(-50%, -50%);
+    }
+    .cursor-ring {
+      width: 36px; height: 36px;
+      border: 1px solid rgba(201,168,76,0.5);
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9998;
+      transition: transform 0.4s ease, width 0.3s, height 0.3s, border-color 0.3s;
+      transform: translate(-50%, -50%);
+    }
+    .cursor-ring.hover { width: 60px; height: 60px; border-color: var(--gold); }
+
+    /* ===========================
+       HEADER / NAV
+    =========================== */
+    header {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 24px 60px;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: background 0.5s, padding 0.4s, backdrop-filter 0.4s;
+    }
+    header.scrolled {
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(20px);
+      padding: 16px 60px;
+      border-bottom: 1px solid var(--gray-dim);
+    }
+    [data-theme="light"] header.scrolled {
+      background: rgba(245,240,232,0.9);
+    }
+
+    .logo {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 600;
+      letter-spacing: 0.35em;
+      background: var(--gradient-gold);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    nav { display: flex; align-items: center; gap: 40px; }
+
+    nav a {
+      font-size: 0.78rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--white-2);
+      position: relative;
+      transition: color var(--transition);
+    }
+    nav a::after {
+      content: '';
+      position: absolute; left: 0; bottom: -4px;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width var(--transition);
+    }
+    nav a:hover { color: var(--gold); }
+    nav a:hover::after { width: 100%; }
+
+    .header-actions { display: flex; align-items: center; gap: 16px; }
+
+    /* Theme toggle */
+    .theme-btn {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--gray-dim);
+      background: var(--surface);
+      color: var(--white-2);
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all var(--transition);
+    }
+    .theme-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+    .btn-cta {
+      padding: 12px 28px;
+      background: var(--gradient-gold);
+      color: #000;
+      font-size: 0.78rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-weight: 500;
+      border-radius: var(--radius-sm);
+      border: none; cursor: pointer;
+      transition: all var(--transition);
+      box-shadow: 0 4px 20px rgba(201,168,76,0.25);
+    }
+    .btn-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(201,168,76,0.4);
+    }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column; gap: 5px;
+      cursor: pointer; padding: 4px;
+    }
+    .hamburger span {
+      width: 24px; height: 1.5px;
+      background: var(--white);
+      transition: all var(--transition);
+      display: block;
+    }
+    .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(4px, 4px); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(4px, -4px); }
+
+    /* Mobile nav */
+    .mobile-nav {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(10,10,10,0.97);
+      backdrop-filter: blur(20px);
+      z-index: 999;
+      flex-direction: column; align-items: center; justify-content: center;
+      gap: 36px;
+      opacity: 0; visibility: hidden;
+      transition: opacity var(--transition), visibility var(--transition);
+    }
+    .mobile-nav.open { opacity: 1; visibility: visible; }
+    .mobile-nav a {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      font-weight: 300;
+      color: var(--white-2);
+      letter-spacing: 0.05em;
+      transition: color var(--transition);
+    }
+    .mobile-nav a:hover { color: var(--gold); }
+
+    /* ===========================
+       HERO
+    =========================== */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      position: relative; overflow: hidden;
+      padding: 0 60px;
+    }
+
+    /* Animated mesh background */
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 70% 50%, rgba(201,168,76,0.06) 0%, transparent 70%),
+                  radial-gradient(ellipse 40% 40% at 20% 80%, rgba(74,144,217,0.05) 0%, transparent 60%),
+                  var(--bg);
+    }
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+      background-size: 80px 80px;
+      mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 40%, transparent 100%);
+    }
+
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 750px;
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 16px;
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 100px;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 36px;
+      animation: fadeSlideUp 0.8s ease both;
+    }
+    .hero-badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      animation: pulse 2s ease infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.7)} }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 7vw, 6.5rem);
+      font-weight: 300;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      margin-bottom: 28px;
+      animation: fadeSlideUp 0.8s 0.15s ease both;
+    }
+    .hero-title em {
+      font-style: italic;
+      background: var(--gradient-gold);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: var(--gray);
+      max-width: 480px;
+      margin-bottom: 48px;
+      animation: fadeSlideUp 0.8s 0.3s ease both;
+    }
+
+    .hero-actions {
+      display: flex; gap: 16px; flex-wrap: wrap;
+      animation: fadeSlideUp 0.8s 0.45s ease both;
+    }
+
+    .btn-primary {
+      padding: 16px 36px;
+      background: var(--gradient-gold);
+      color: #000;
+      font-size: 0.82rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-weight: 500;
+      border-radius: var(--radius-sm);
+      border: none; cursor: pointer;
+      transition: all var(--transition);
+      box-shadow: var(--shadow-gold);
+      display: inline-flex; align-items: center; gap: 10px;
+    }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(201,168,76,0.4); }
+
+    .btn-secondary {
+      padding: 16px 36px;
+      background: transparent;
+      color: var(--white-2);
+      font-size: 0.82rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      font-weight: 400;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--gray-dim);
+      cursor: pointer;
+      transition: all var(--transition);
+      display: inline-flex; align-items: center; gap: 10px;
+    }
+    .btn-secondary:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-3px); }
+
+    /* Floating shapes */
+    .hero-visual {
+      position: absolute; right: -60px; top: 50%;
+      transform: translateY(-50%);
+      width: 45vw; max-width: 700px;
+      animation: fadeSlideLeft 1s 0.4s ease both;
+    }
+    .hero-orb {
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%,
+        rgba(201,168,76,0.12) 0%,
+        rgba(201,168,76,0.04) 40%,
+        transparent 70%);
+      border: 1px solid rgba(201,168,76,0.1);
+      position: relative;
+      animation: orbRotate 20s linear infinite;
+    }
+    .hero-orb::before {
+      content: '';
+      position: absolute; inset: 30px;
+      border-radius: 50%;
+      border: 1px solid rgba(201,168,76,0.08);
+      animation: orbRotate 15s linear infinite reverse;
+    }
+    .hero-orb::after {
+      content: '';
+      position: absolute; inset: 80px;
+      border-radius: 50%;
+      border: 1px solid rgba(74,144,217,0.1);
+      animation: orbRotate 10s linear infinite;
+    }
+    @keyframes orbRotate { 0%{transform:rotate(0)} 100%{transform:rotate(360deg)} }
+
+    /* Floating cards on hero */
+    .hero-cards {
+      position: absolute; inset: 0;
+      pointer-events: none;
+    }
+    .float-card {
+      position: absolute;
+      background: var(--surface);
+      border: 1px solid var(--gray-dim);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      display: flex; align-items: center; gap: 10px;
+      backdrop-filter: blur(10px);
+    }
+    .float-card-1 {
+      top: 25%; right: 8%;
+      animation: floatY 4s ease-in-out infinite;
+    }
+    .float-card-2 {
+      top: 55%; right: 18%;
+      animation: floatY 5s 1s ease-in-out infinite;
+    }
+    .float-card-3 {
+      top: 75%; right: 6%;
+      animation: floatY 3.5s 0.5s ease-in-out infinite;
+    }
+    @keyframes floatY { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+    .float-icon { width: 32px; height: 32px; border-radius: 8px; background: var(--gold-dim); display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:14px; }
+    .float-text { font-size: 0.72rem; line-height: 1.3; }
+    .float-text strong { display:block; font-size:0.8rem; color:var(--white); }
+    .float-text span { color: var(--gray); }
+
+    /* Hero scroll indicator */
+    .scroll-cue {
+      position: absolute; bottom: 40px; left: 60px;
+      display: flex; align-items: center; gap: 12px;
+      color: var(--gray);
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      animation: fadeSlideUp 0.8s 0.8s ease both;
+    }
+    .scroll-line {
+      width: 40px; height: 1px;
+      background: var(--gold);
+      position: relative; overflow: hidden;
+    }
+    .scroll-line::after {
+      content: '';
+      position: absolute; left: -100%; top: 0;
+      width: 100%; height: 100%;
+      background: var(--white);
+      animation: scrollSlide 2s ease-in-out infinite;
+    }
+    @keyframes scrollSlide { 0%{left:-100%} 100%{left:100%} }
+
+    /* ===========================
+       SECTION COMMONS
+    =========================== */
+    section { padding: 120px 60px; }
+
+    .section-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .section-label::before {
+      content: '';
+      width: 30px; height: 1px;
+      background: var(--gold);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      font-weight: 300;
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+    .section-title em {
+      font-style: italic;
+      background: var(--gradient-gold);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .section-sub {
+      font-size: 1rem;
+      color: var(--gray);
+      max-width: 520px;
+      line-height: 1.8;
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-left { opacity:0; transform:translateX(-40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .reveal-left.visible { opacity:1; transform:translateX(0); }
+    .reveal-right { opacity:0; transform:translateX(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .reveal-right.visible { opacity:1; transform:translateX(0); }
+
+    /* ===========================
+       ABOUT
+    =========================== */
+    .about { background: var(--bg-2); }
+    .about-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 80px; align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+    }
+    .about-img {
+      width: 100%;
+      aspect-ratio: 4/5;
+      border-radius: var(--radius);
+      background: var(--surface);
+      overflow: hidden;
+      position: relative;
+    }
+    /* Abstract art instead of real image */
+    .about-img-inner {
+      width: 100%; height: 100%;
+      background:
+        radial-gradient(ellipse 60% 70% at 30% 40%, rgba(201,168,76,0.15) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 50% at 70% 70%, rgba(74,144,217,0.1) 0%, transparent 50%),
+        linear-gradient(160deg, #1a1a1a 0%, #0d0d0d 100%);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .about-art {
+      width: 200px; height: 200px;
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 50%;
+      position: relative;
+    }
+    .about-art::before {
+      content: '';
+      position: absolute; inset: 20px;
+      border: 1px solid rgba(201,168,76,0.15);
+      border-radius: 50%;
+    }
+    .about-art::after {
+      content: '';
+      position: absolute; inset: 50px;
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 50%;
+      animation: orbRotate 8s linear infinite;
+    }
+
+    .about-badge {
+      position: absolute; bottom: -20px; right: -20px;
+      background: var(--gold);
+      color: #000;
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      text-align: center;
+      font-weight: 500;
+    }
+    .about-badge .num {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      font-weight: 600;
+      line-height: 1;
+      display: block;
+    }
+    .about-badge .lbl {
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .about-text { }
+    .about-stats {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 20px; margin-top: 40px;
+    }
+    .stat-item {
+      padding: 20px;
+      background: var(--surface);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--gray-dim);
+      transition: border-color var(--transition);
+    }
+    .stat-item:hover { border-color: rgba(201,168,76,0.3); }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-weight: 300;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .stat-label { font-size: 0.78rem; color: var(--gray); letter-spacing: 0.05em; }
+
+    /* ===========================
+       SERVICES
+    =========================== */
+    .services-inner { max-width: 1200px; margin: 0 auto; }
+    .services-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 60px; flex-wrap: wrap; gap: 20px; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .service-card {
+      background: var(--surface);
+      border: 1px solid var(--gray-dim);
+      border-radius: var(--radius);
+      padding: 40px 32px;
+      position: relative; overflow: hidden;
+      transition: all var(--transition);
+      cursor: default;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute; bottom: 0; left: 0;
+      width: 100%; height: 2px;
+      background: var(--gradient-gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--transition);
+    }
+    .service-card:hover { border-color: rgba(201,168,76,0.2); transform: translateY(-6px); box-shadow: var(--shadow); }
+    .service-card:hover::before { transform: scaleX(1); }
+
+    .service-num {
+      font-family: var(--font-display);
+      font-size: 4rem;
+      font-weight: 300;
+      color: var(--gray-dim);
+      line-height: 1;
+      margin-bottom: 20px;
+      transition: color var(--transition);
+    }
+    .service-card:hover .service-num { color: rgba(201,168,76,0.15); }
+
+    .service-icon {
+      width: 52px; height: 52px;
+      background: var(--gold-dim);
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold);
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+      transition: background var(--transition);
+    }
+    .service-card:hover .service-icon { background: var(--gold); color: #000; }
+
+    .service-title {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 400;
+      margin-bottom: 12px;
+      color: var(--white);
+    }
+    .service-desc { font-size: 0.88rem; color: var(--gray); line-height: 1.7; }
+
+    .service-tags {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      margin-top: 20px;
+    }
+    .service-tag {
+      padding: 4px 10px;
+      background: var(--gold-dim);
+      border-radius: 100px;
+      font-size: 0.7rem;
+      letter-spacing: 0.05em;
+      color: var(--gold);
+    }
+
+    /* ===========================
+       PORTFOLIO
+    =========================== */
+    .portfolio { background: var(--bg-2); }
+    .portfolio-inner { max-width: 1200px; margin: 0 auto; }
+    .portfolio-header { text-align: center; margin-bottom: 60px; }
+    .portfolio-header .section-label { justify-content: center; }
+    .portfolio-header .section-label::before { display: none; }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto auto;
+      gap: 20px;
+    }
+    .portfolio-item {
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      background: var(--surface);
+    }
+    .portfolio-item:nth-child(1) { grid-column: 1/3; }
+    .portfolio-item:nth-child(4) { grid-column: 2/4; }
+
+    .portfolio-img {
+      width: 100%; aspect-ratio: 16/9;
+      overflow: hidden; position: relative;
+    }
+    .portfolio-item:nth-child(1) .portfolio-img { aspect-ratio: 16/7; }
+    .portfolio-item:nth-child(4) .portfolio-img { aspect-ratio: 16/7; }
+
+    .portfolio-bg {
+      width: 100%; height: 100%;
+      transition: transform 0.7s ease;
+    }
+    .portfolio-item:hover .portfolio-bg { transform: scale(1.06); }
+
+    /* Generate visual backgrounds */
+    .p-bg-1 { background: linear-gradient(135deg, #1a1506 0%, #2d2308 40%, #4a3a10 100%); }
+    .p-bg-2 { background: linear-gradient(135deg, #060d1a 0%, #0d1f3d 50%, #1a2f50 100%); }
+    .p-bg-3 { background: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 50%, #252525 100%); }
+    .p-bg-4 { background: linear-gradient(135deg, #0a1a0a 0%, #1a2d1a 50%, #2a401a 100%); }
+    .p-bg-5 { background: linear-gradient(135deg, #1a0a1a 0%, #2d1a2d 50%, #3d2040 100%); }
+
+    .portfolio-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 60%);
+      display: flex; align-items: flex-end;
+      padding: 24px;
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+    .portfolio-item:hover .portfolio-overlay { opacity: 1; }
+
+    .portfolio-info h4 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .portfolio-info span { font-size: 0.75rem; color: var(--gold); letter-spacing: 0.1em; }
+
+    .portfolio-arrow {
+      margin-left: auto;
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      color: #000;
+      font-size: 14px;
+      transform: translateY(10px);
+      transition: transform var(--transition);
+    }
+    .portfolio-item:hover .portfolio-arrow { transform: translateY(0); }
+
+    /* decorative grid lines inside portfolio imgs */
+    .portfolio-deco {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      pointer-events: none;
+    }
+    .portfolio-deco-circle {
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      border: 1px solid rgba(201,168,76,0.15);
+      position: relative;
+    }
+    .portfolio-deco-circle::before {
+      content: '';
+      position: absolute; inset: 20px;
+      border-radius: 50%;
+      border: 1px solid rgba(201,168,76,0.1);
+    }
+
+    /* ===========================
+       PROCESS (timeline style)
+    =========================== */
+    .process-inner { max-width: 1000px; margin: 0 auto; }
+    .process-header { text-align: center; margin-bottom: 80px; }
+    .process-header .section-label { justify-content: center; }
+    .process-header .section-label::before { display: none; }
+
+    .process-steps {
+      display: flex; flex-direction: column; gap: 0;
+      position: relative;
+    }
+    .process-steps::before {
+      content: '';
+      position: absolute; left: 30px; top: 0; bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, var(--gold), var(--gold), transparent);
+    }
+
+    .process-step {
+      display: flex; gap: 40px;
+      padding: 32px 0;
+      position: relative;
+    }
+    .process-step-num {
+      width: 60px; height: 60px;
+      min-width: 60px;
+      border-radius: 50%;
+      border: 1px solid var(--gray-dim);
+      background: var(--bg);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 300;
+      color: var(--gold);
+      transition: all var(--transition);
+      z-index: 1;
+    }
+    .process-step:hover .process-step-num {
+      background: var(--gold);
+      color: #000;
+      border-color: var(--gold);
+      box-shadow: var(--shadow-gold);
+    }
+    .process-step-body { padding-top: 12px; }
+    .process-step-title {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 400;
+      margin-bottom: 8px;
+    }
+    .process-step-desc { font-size: 0.88rem; color: var(--gray); }
+
+    /* ===========================
+       TESTIMONIALS
+    =========================== */
+    .testimonials { background: var(--bg-2); }
+    .testimonials-inner { max-width: 1200px; margin: 0 auto; }
+    .testimonials-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 60px; flex-wrap: wrap; gap: 20px; }
+
+    .testimonials-slider {
+      overflow: hidden;
+      position: relative;
+    }
+    .testimonials-track {
+      display: flex;
+      gap: 24px;
+      transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .testimonial-card {
+      background: var(--surface);
+      border: 1px solid var(--gray-dim);
+      border-radius: var(--radius);
+      padding: 40px;
+      min-width: calc(33.333% - 16px);
+      flex-shrink: 0;
+      transition: border-color var(--transition);
+      position: relative;
+    }
+    .testimonial-card:hover { border-color: rgba(201,168,76,0.2); }
+    .testimonial-card::before {
+      content: '\201C';
+      font-family: var(--font-display);
+      font-size: 6rem;
+      color: rgba(201,168,76,0.1);
+      position: absolute;
+      top: 10px; right: 24px;
+      line-height: 1;
+    }
+    .testimonial-stars {
+      display: flex; gap: 4px;
+      margin-bottom: 20px;
+      color: var(--gold);
+      font-size: 0.8rem;
+    }
+    .testimonial-text {
+      font-size: 0.95rem;
+      color: var(--white-2);
+      line-height: 1.8;
+      margin-bottom: 28px;
+    }
+    .testimonial-author {
+      display: flex; align-items: center; gap: 14px;
+    }
+    .testimonial-avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: #000;
+      flex-shrink: 0;
+    }
+    .av-1 { background: linear-gradient(135deg, #c9a84c, #e2c47a); }
+    .av-2 { background: linear-gradient(135deg, #4a90d9, #6eb0f0); }
+    .av-3 { background: linear-gradient(135deg, #9b59b6, #c39bd3); }
+    .av-4 { background: linear-gradient(135deg, #2ecc71, #82e0aa); }
+    .av-5 { background: linear-gradient(135deg, #e74c3c, #f1948a); }
+
+    .testimonial-name { font-size: 0.88rem; font-weight: 500; color: var(--white); }
+    .testimonial-role { font-size: 0.75rem; color: var(--gray); }
+
+    .slider-controls {
+      display: flex; align-items: center; gap: 12px;
+      margin-top: 40px;
+    }
+    .slider-btn {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--gray-dim);
+      background: var(--surface);
+      color: var(--white-2);
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px;
+      transition: all var(--transition);
+    }
+    .slider-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .slider-dots { display: flex; gap: 6px; }
+    .slider-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--gray-dim);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .slider-dot.active { width: 20px; border-radius: 3px; background: var(--gold); }
+
+    /* ===========================
+       CONTACT
+    =========================== */
+    .contact-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1.2fr;
+      gap: 80px; align-items: start;
+    }
+    .contact-info h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 300;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+    .contact-info p { font-size: 0.95rem; color: var(--gray); margin-bottom: 40px; }
+    .contact-detail {
+      display: flex; align-items: center; gap: 14px;
+      margin-bottom: 16px;
+    }
+    .contact-detail-icon {
+      width: 40px; height: 40px;
+      border-radius: var(--radius-sm);
+      background: var(--gold-dim);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold);
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+    .contact-detail-text { font-size: 0.88rem; color: var(--white-2); }
+
+    .contact-form {
+      background: var(--surface);
+      border: 1px solid var(--gray-dim);
+      border-radius: var(--radius);
+      padding: 48px;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { margin-bottom: 20px; }
+    .form-group label {
+      display: block;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 8px;
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 14px 16px;
+      background: var(--bg);
+      border: 1px solid var(--gray-dim);
+      border-radius: var(--radius-sm);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      transition: border-color var(--transition);
+      outline: none;
+      resize: none;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--gold);
+    }
+    .form-group input.error,
+    .form-group textarea.error { border-color: #e74c3c; }
+    .form-error {
+      font-size: 0.72rem;
+      color: #e74c3c;
+      margin-top: 4px;
+      display: none;
+    }
+    .form-error.show { display: block; }
+    .form-group textarea { min-height: 120px; }
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 20px;
+      border-radius: var(--radius-sm);
+      background: rgba(46,204,113,0.1);
+      border: 1px solid rgba(46,204,113,0.3);
+      color: #2ecc71;
+      font-size: 0.9rem;
+      margin-top: 12px;
+    }
+    .form-success.show { display: block; }
+
+    /* ===========================
+       FOOTER
+    =========================== */
+    footer {
+      background: var(--bg-2);
+      border-top: 1px solid var(--gray-dim);
+      padding: 60px 60px 30px;
+    }
+    .footer-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 40px; margin-bottom: 40px;
+    }
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 600;
+      letter-spacing: 0.35em;
+      background: var(--gradient-gold);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 14px;
+    }
+    .footer-tagline { font-size: 0.85rem; color: var(--gray); margin-bottom: 24px; }
+    .footer-socials { display: flex; gap: 10px; }
+    .social-btn {
+      width: 36px; height: 36px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--gray-dim);
+      background: var(--surface);
+      color: var(--gray);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px;
+      transition: all var(--transition);
+    }
+    .social-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+    .footer-col h4 {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul li a {
+      font-size: 0.85rem;
+      color: var(--gray);
+      transition: color var(--transition);
+    }
+    .footer-col ul li a:hover { color: var(--gold); }
+
+    .footer-bottom {
+      max-width: 1200px; margin: 0 auto;
+      padding-top: 24px;
+      border-top: 1px solid var(--gray-dim);
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.78rem;
+      color: var(--gray);
+      flex-wrap: wrap; gap: 8px;
+    }
+
+    /* ===========================
+       ANIMATIONS
+    =========================== */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeSlideLeft {
+      from { opacity: 0; transform: translate(40px, -50%); }
+      to { opacity: 1; transform: translate(0, -50%); }
+    }
+
+    /* ===========================
+       RESPONSIVE
+    =========================== */
+    @media (max-width: 1024px) {
+      header { padding: 20px 40px; }
+      header.scrolled { padding: 14px 40px; }
+      section { padding: 80px 40px; }
+      footer { padding: 50px 40px 24px; }
+      .hero { padding: 0 40px; }
+
+      .hero-visual { display: none; }
+      .about-inner { grid-template-columns: 1fr; gap: 50px; }
+      .about-visual { max-width: 500px; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .portfolio-grid { grid-template-columns: 1fr 1fr; }
+      .portfolio-item:nth-child(1),
+      .portfolio-item:nth-child(4) { grid-column: auto; }
+      .contact-inner { grid-template-columns: 1fr; gap: 50px; }
+      .footer-inner { grid-template-columns: 1fr 1fr; gap: 32px; }
+      .testimonial-card { min-width: calc(50% - 12px); }
+    }
+
+    @media (max-width: 768px) {
+      header { padding: 18px 24px; }
+      header.scrolled { padding: 14px 24px; }
+      section { padding: 70px 24px; }
+      footer { padding: 40px 24px 20px; }
+      .hero { padding: 0 24px; min-height: 100svh; }
+      .scroll-cue { left: 24px; }
+
+      nav { display: none; }
+      .btn-cta { display: none; }
+      .hamburger { display: flex; }
+      .mobile-nav { display: flex; }
+
+      .services-grid { grid-template-columns: 1fr; }
+      .portfolio-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr; }
+      .services-header { flex-direction: column; align-items: flex-start; }
+      .testimonials-header { flex-direction: column; align-items: flex-start; }
+      .testimonial-card { min-width: 90%; }
+      .contact-form { padding: 28px; }
+      .about-stats { grid-template-columns: 1fr 1fr; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOADING SCREEN -->
+  <div id="loader">
+    <div class="loader-logo">AURUM</div>
+    <div class="loader-bar"></div>
+  </div>
+
+  <!-- CUSTOM CURSOR -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- MOBILE NAV -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#home" onclick="closeMobileNav()">Trang Chủ</a>
+    <a href="#about" onclick="closeMobileNav()">Về Chúng Tôi</a>
+    <a href="#services" onclick="closeMobileNav()">Dịch Vụ</a>
+    <a href="#portfolio" onclick="closeMobileNav()">Portfolio</a>
+    <a href="#testimonials" onclick="closeMobileNav()">Đánh Giá</a>
+    <a href="#contact" onclick="closeMobileNav()">Liên Hệ</a>
+  </div>
+
+  <!-- HEADER -->
+  <header id="header">
+    <div class="logo">AURUM</div>
+    <nav>
+      <a href="#home">Trang Chủ</a>
+      <a href="#about">Về Chúng Tôi</a>
+      <a href="#services">Dịch Vụ</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#contact">Liên Hệ</a>
+    </nav>
+    <div class="header-actions">
+      <button class="theme-btn" id="themeBtn" title="Chuyển giao diện">
+        <i class="fas fa-moon"></i>
+      </button>
+      <a href="#contact" class="btn-cta">Bắt Đầu Ngay</a>
+      <div class="hamburger" id="hamburger" onclick="toggleMobileNav()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span>Studio Thiết Kế Cao Cấp · 2024</span>
+      </div>
+      <h1 class="hero-title">
+        Kiến Tạo<br />
+        <em>Trải Nghiệm Số</em><br />
+        Đẳng Cấp
+      </h1>
+      <p class="hero-desc">
+        Chúng tôi thiết kế và phát triển những sản phẩm kỹ thuật số tinh tế — nơi mỗi pixel đều có mục đích và mỗi tương tác đều tạo ấn tượng.
+      </p>
+      <div class="hero-actions">
+        <a href="#portfolio" class="btn-primary">
+          Khám Phá Tác Phẩm
+          <i class="fas fa-arrow-right"></i>
+        </a>
+        <a href="#about" class="btn-secondary">
+          Tìm Hiểu Thêm
+        </a>
+      </div>
+    </div>
+
+    <!-- Floating visual -->
+    <div class="hero-visual">
+      <div class="hero-orb"></div>
+      <div class="hero-cards">
+        <div class="float-card float-card-1">
+          <div class="float-icon"><i class="fas fa-star"></i></div>
+          <div class="float-text">
+            <strong>98% Hài lòng</strong>
+            <span>Khách hàng tin tưởng</span>
+          </div>
+        </div>
+        <div class="float-card float-card-2">
+          <div class="float-icon"><i class="fas fa-layer-group"></i></div>
+          <div class="float-text">
+            <strong>150+ Dự án</strong>
+            <span>Đã hoàn thành</span>
+          </div>
+        </div>
+        <div class="float-card float-card-3">
+          <div class="float-icon"><i class="fas fa-award"></i></div>
+          <div class="float-text">
+            <strong>12 Giải thưởng</strong>
+            <span>Thiết kế quốc tế</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-cue">
+      <span class="scroll-line"></span>
+      <span>Cuộn xuống</span>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about-inner">
+      <div class="about-visual reveal-left">
+        <div class="about-img">
+          <div class="about-img-inner">
+            <div class="about-art"></div>
+          </div>
+        </div>
+        <div class="about-badge">
+          <span class="num">8+</span>
+          <span class="lbl">Năm kinh nghiệm</span>
+        </div>
+      </div>
+
+      <div class="about-text reveal-right">
+        <div class="section-label">Về Chúng Tôi</div>
+        <h2 class="section-title">
+          Nghệ Thuật Gặp<br />
+          <em>Công Nghệ</em>
+        </h2>
+        <p class="section-sub">
+          AURUM là studio thiết kế và phát triển kỹ thuật số, nơi chúng tôi tin rằng sự tuyệt vời nằm ở những chi tiết nhỏ nhất. Đội ngũ chúng tôi kết hợp tư duy sáng tạo với kỹ thuật tiên tiến để tạo ra những sản phẩm số để đời.
+        </p>
+        <p style="font-size:0.9rem;color:var(--gray);margin-top:16px;">
+          Từ concept đến launch, chúng tôi đồng hành cùng thương hiệu của bạn trong từng bước của hành trình số hóa, đảm bảo mỗi sản phẩm không chỉ đẹp mà còn hiệu quả.
+        </p>
+
+        <div class="about-stats">
+          <div class="stat-item">
+            <div class="stat-num">150+</div>
+            <div class="stat-label">Dự án hoàn thành</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">80+</div>
+            <div class="stat-label">Khách hàng thỏa mãn</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">12</div>
+            <div class="stat-label">Giải thưởng thiết kế</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">98%</div>
+            <div class="stat-label">Tỷ lệ hài lòng</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="services-inner">
+      <div class="services-header reveal">
+        <div>
+          <div class="section-label">Dịch Vụ</div>
+          <h2 class="section-title">Những Gì<br /><em>Chúng Tôi Làm</em></h2>
+        </div>
+        <p class="section-sub">Giải pháp toàn diện từ ý tưởng đến sản phẩm hoàn chỉnh, đáp ứng mọi nhu cầu kỹ thuật số của bạn.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card reveal" style="transition-delay:0s">
+          <div class="service-num">01</div>
+          <div class="service-icon"><i class="fas fa-pen-nib"></i></div>
+          <div class="service-title">UI/UX Design</div>
+          <p class="service-desc">Thiết kế giao diện người dùng tinh tế, tối ưu trải nghiệm và chuyển đổi. Mỗi màn hình đều được nghiên cứu kỹ lưỡng.</p>
+          <div class="service-tags">
+            <span class="service-tag">Figma</span>
+            <span class="service-tag">Prototyping</span>
+            <span class="service-tag">Research</span>
+          </div>
+        </div>
+
+        <div class="service-card reveal" style="transition-delay:0.1s">
+          <div class="service-num">02</div>
+          <div class="service-icon"><i class="fas fa-code"></i></div>
+          <div class="service-title">Web Development</div>
+          <p class="service-desc">Phát triển website và ứng dụng web hiệu suất cao với công nghệ tiên tiến nhất, từ frontend đến backend.</p>
+          <div class="service-tags">
+            <span class="service-tag">React</span>
+            <span class="service-tag">Next.js</span>
+            <span class="service-tag">Node.js</span>
+          </div>
+        </div>
+
+        <div class="service-card reveal" style="transition-delay:0.2s">
+          <div class="service-num">03</div>
+          <div class="service-icon"><i class="fas fa-mobile-screen"></i></div>
+          <div class="service-title">Mobile App</div>
+          <p class="service-desc">Ứng dụng di động native và cross-platform mượt mà, tối ưu cho cả iOS và Android với trải nghiệm người dùng xuất sắc.</p>
+          <div class="service-tags">
+            <span class="service-tag">React Native</span>
+            <span class="service-tag">Flutter</span>
+          </div>
+        </div>
+
+        <div class="service-card reveal" style="transition-delay:0.3s">
+          <div class="service-num">04</div>
+          <div class="service-icon"><i class="fas fa-palette"></i></div>
+          <div class="service-title">Brand Identity</div>
+          <p class="service-desc">Xây dựng bộ nhận diện thương hiệu mạnh mẽ và nhất quán — logo, màu sắc, typography, và ngôn ngữ hình ảnh.</p>
+          <div class="service-tags">
+            <span class="service-tag">Logo Design</span>
+            <span class="service-tag">Brand Guide</span>
+          </div>
+        </div>
+
+        <div class="service-card reveal" style="transition-delay:0.4s">
+          <div class="service-num">05</div>
+          <div class="service-icon"><i class="fas fa-chart-line"></i></div>
+          <div class="service-title">Digital Strategy</div>
+          <p class="service-desc">Chiến lược kỹ thuật số tổng thể, từ phân tích thị trường đến roadmap sản phẩm và tối ưu tăng trưởng.</p>
+          <div class="service-tags">
+            <span class="service-tag">Analytics</span>
+            <span class="service-tag">SEO</span>
+            <span class="service-tag">Growth</span>
+          </div>
+        </div>
+
+        <div class="service-card reveal" style="transition-delay:0.5s">
+          <div class="service-num">06</div>
+          <div class="service-icon"><i class="fas fa-cloud"></i></div>
+          <div class="service-title">Cloud & DevOps</div>
+          <p class="service-desc">Hạ tầng đám mây an toàn, scalable và CI/CD pipelines đảm bảo sản phẩm của bạn luôn vận hành ổn định.</p>
+          <div class="service-tags">
+            <span class="service-tag">AWS</span>
+            <span class="service-tag">Docker</span>
+            <span class="service-tag">CI/CD</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section class="portfolio" id="portfolio">
+    <div class="portfolio-inner">
+      <div class="portfolio-header reveal">
+        <div class="section-label">Portfolio</div>
+        <h2 class="section-title">Tác Phẩm <em>Tiêu Biểu</em></h2>
+        <p class="section-sub" style="margin:0 auto">Những dự án chúng tôi tự hào nhất — nơi sáng tạo và công nghệ hòa quyện hoàn hảo.</p>
+      </div>
+
+      <div class="portfolio-grid">
+        <div class="portfolio-item reveal" style="transition-delay:0s">
+          <div class="portfolio-img">
+            <div class="portfolio-bg p-bg-1">
+              <div class="portfolio-deco">
+                <div class="portfolio-deco-circle"></div>
+              </div>
+            </div>
+            <div class="portfolio-overlay">
+              <div class="portfolio-info">
+                <h4>Luxe Finance Dashboard</h4>
+                <span>UI/UX · Web App</span>
+              </div>
+              <div class="portfolio-arrow"><i class="fas fa-arrow-right"></i></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="portfolio-item reveal" style="transition-delay:0.1s">
+          <div class="portfolio-img">
+            <div class="portfolio-bg p-bg-2">
+              <div class="portfolio-deco">
+                <div class="portfolio-deco-circle"></div>
+              </div>
+            </div>
+            <div class="portfolio-overlay">
+              <div class="portfolio-info">
+                <h4>Aqua Resort Branding</h4>
+                <span>Brand Identity · Web</span>
+              </div>
+              <div class="portfolio-arrow"><i class="fas fa-arrow-right"></i></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="portfolio-item reveal" style="transition-delay:0.2s">
+          <div class="portfolio-img">
+            <div class="portfolio-bg p-bg-3">
+              <div class="portfolio-deco">
+                <div class="portfolio-deco-circle"></div>
+              </div>
+            </div>
+            <div class="portfolio-overlay">
+              <div class="portfolio-info">
+                <h4>Noir E-Commerce</h4>
+                <span>Mobile App · UX</span>
+              </div>
+              <div class="portfolio-arrow"><i class="fas fa-arrow-right"></i></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="portfolio-item reveal" style="transition-delay:0.3s">
+          <div class="portfolio-img">
+            <div class="portfolio-bg p-bg-4">
+              <div class="portfolio-deco">
+                <div class="portfolio-deco-circle"></div>
+              </div>
+            </div>
+            <div class="portfolio-overlay">
+              <div class="portfolio-info">
+                <h4>Verdant Wellness Platform</h4>
+                <span>Web Development · Design</span>
+              </div>
+              <div class="portfolio-arrow"><i class="fas fa-arrow-right"></i></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="portfolio-item reveal" style="transition-delay:0.4s">
+          <div class="portfolio-img">
+            <div class="portfolio-bg p-bg-5">
+              <div class="portfolio-deco">
+                <div class="portfolio-deco-circle"></div>
+              </div>
+            </div>
+            <div class="portfolio-overlay">
+              <div class="portfolio-info">
+                <h4>Viola Music Studio</h4>
+                <span>Brand · Digital Strategy</span>
+              </div>
+              <div class="portfolio-arrow"><i class="fas fa-arrow-right"></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="process-inner">
+      <div class="process-header reveal">
+        <div class="section-label">Quy Trình</div>
+        <h2 class="section-title">Cách Chúng Tôi<br /><em>Làm Việc</em></h2>
+      </div>
+      <div class="process-steps">
+        <div class="process-step reveal" style="transition-delay:0s">
+          <div class="process-step-num">01</div>
+          <div class="process-step-body">
+            <div class="process-step-title">Discovery & Research</div>
+            <p class="process-step-desc">Chúng tôi lắng nghe, phân tích và hiểu sâu về thương hiệu, mục tiêu, đối tượng khách hàng của bạn trước khi viết bất kỳ dòng code nào.</p>
+          </div>
+        </div>
+        <div class="process-step reveal" style="transition-delay:0.15s">
+          <div class="process-step-num">02</div>
+          <div class="process-step-body">
+            <div class="process-step-title">Strategy & Planning</div>
+            <p class="process-step-desc">Xây dựng chiến lược tổng thể, lên kế hoạch chi tiết, định nghĩa KPIs và phác thảo information architecture cho dự án.</p>
+          </div>
+        </div>
+        <div class="process-step reveal" style="transition-delay:0.3s">
+          <div class="process-step-num">03</div>
+          <div class="process-step-body">
+            <div class="process-step-title">Design & Prototype</div>
+            <p class="process-step-desc">Thiết kế UI/UX từ wireframe đến high-fidelity prototype, với nhiều vòng feedback và chỉnh sửa để đạt sự hoàn hảo.</p>
+          </div>
+        </div>
+        <div class="process-step reveal" style="transition-delay:0.45s">
+          <div class="process-step-num">04</div>
+          <div class="process-step-body">
+            <div class="process-step-title">Development & Testing</div>
+            <p class="process-step-desc">Phát triển sản phẩm với code chất lượng cao, kiểm thử kỹ lưỡng trên mọi thiết bị và trình duyệt trước khi ra mắt.</p>
+          </div>
+        </div>
+        <div class="process-step reveal" style="transition-delay:0.6s">
+          <div class="process-step-num">05</div>
+          <div class="process-step-body">
+            <div class="process-step-title">Launch & Support</div>
+            <p class="process-step-desc">Ra mắt sản phẩm và tiếp tục hỗ trợ, theo dõi hiệu suất, tối ưu hóa và phát triển thêm sau khi go-live.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials" id="testimonials">
+    <div class="testimonials-inner">
+      <div class="testimonials-header reveal">
+        <div>
+          <div class="section-label">Đánh Giá</div>
+          <h2 class="section-title">Khách Hàng<br /><em>Nói Gì</em></h2>
+        </div>
+        <p class="section-sub">Niềm tin của khách hàng là nguồn động lực lớn nhất của chúng tôi.</p>
+      </div>
+
+      <div class="testimonials-slider reveal">
+        <div class="testimonials-track" id="testimonialsTrack">
+          <div class="testimonial-card">
+            <div class="testimonial-stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <p class="testimonial-text">"AURUM đã biến tầm nhìn của chúng tôi thành hiện thực một cách hoàn hảo. Website mới không chỉ đẹp mà còn tăng tỷ lệ chuyển đổi lên 340%. Đây là khoản đầu tư tốt nhất năm nay."</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar av-1">N</div>
+              <div>
+                <div class="testimonial-name">Nguyễn Minh Khoa</div>
+                <div class="testimonial-role">CEO · TechVenture Vietnam</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="testimonial-stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <p class="testimonial-text">"Đội ngũ chuyên nghiệp, quy trình rõ ràng, kết quả vượt mong đợi. Branding mới của chúng tôi đã nhận được hàng trăm lời khen từ khách hàng và đối tác ngay ngày đầu ra mắt."</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar av-2">T</div>
+              <div>
+                <div class="testimonial-name">Trần Thị Lan Anh</div>
+                <div class="testimonial-role">Founder · Luminara Studio</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="testimonial-stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <p class="testimonial-text">"Ứng dụng mobile do AURUM phát triển đạt 4.9 sao trên App Store ngay tuần đầu. Sự tỉ mỉ trong từng chi tiết thiết kế là điều khiến tôi ấn tượng nhất về team."</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar av-3">P</div>
+              <div>
+                <div class="testimonial-name">Phạm Đức Hùng</div>
+                <div class="testimonial-role">CTO · HealthPlus</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="testimonial-stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <p class="testimonial-text">"Từ lần đầu tư vấn đến khi bàn giao, AURUM luôn giữ đúng tiến độ và chất lượng. Dashboard analytics của chúng tôi giờ trở thành điểm nhấn trong mọi buổi pitch với investor."</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar av-4">L</div>
+              <div>
+                <div class="testimonial-name">Lê Hoàng Nam</div>
+                <div class="testimonial-role">COO · GreenLogistics</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="testimonial-stars">
+              <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            </div>
+            <p class="testimonial-text">"Không chỉ là nhà cung cấp dịch vụ, AURUM thực sự là đối tác chiến lược. Họ hiểu business của chúng tôi sâu sắc và đề xuất những giải pháp chúng tôi chưa từng nghĩ đến."</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar av-5">V</div>
+              <div>
+                <div class="testimonial-name">Võ Thị Mai</div>
+                <div class="testimonial-role">CMO · FashionEra</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slider-controls">
+        <button class="slider-btn" id="sliderPrev"><i class="fas fa-arrow-left"></i></button>
+        <button class="slider-btn" id="sliderNext"><i class="fas fa-arrow-right"></i></button>
+        <div class="slider-dots" id="sliderDots"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-inner">
+      <div class="reveal-left">
+        <div class="section-label">Liên Hệ</div>
+        <h2 class="contact-info"><span class="section-title">Hãy Cùng<br /><em>Xây Dựng</em><br />Điều Tuyệt Vời</span></h2>
+        <p class="contact-info" style="font-size:0.95rem;color:var(--gray);margin:20px 0 32px">Bạn có một ý tưởng? Chúng tôi có cách biến nó thành sự thật. Hãy kể cho chúng tôi nghe về dự án của bạn.</p>
+
+        <div class="contact-detail">
+          <div class="contact-detail-icon"><i class="fas fa-envelope"></i></div>
+          <div class="contact-detail-text">hello@aurum.studio</div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon"><i class="fas fa-phone"></i></div>
+          <div class="contact-detail-text">+84 (0) 28 3823 0000</div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon"><i class="fas fa-location-dot"></i></div>
+          <div class="contact-detail-text">Quận 1, TP. Hồ Chí Minh, Việt Nam</div>
+        </div>
+      </div>
+
+      <div class="reveal-right">
+        <div class="contact-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Họ tên *</label>
+              <input type="text" id="fName" placeholder="Nguyễn Văn A" />
+              <div class="form-error" id="fNameErr">Vui lòng nhập họ tên</div>
+            </div>
+            <div class="form-group">
+              <label>Email *</label>
+              <input type="email" id="fEmail" placeholder="email@example.com" />
+              <div class="form-error" id="fEmailErr">Email không hợp lệ</div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Dịch vụ quan tâm</label>
+            <select id="fService" style="appearance:none;cursor:pointer;">
+              <option value="">-- Chọn dịch vụ --</option>
+              <option>UI/UX Design</option>
+              <option>Web Development</option>
+              <option>Mobile App</option>
+              <option>Brand Identity</option>
+              <option>Digital Strategy</option>
+              <option>Khác</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Tin nhắn *</label>
+            <textarea id="fMessage" placeholder="Hãy mô tả dự án của bạn..."></textarea>
+            <div class="form-error" id="fMessageErr">Vui lòng nhập tin nhắn</div>
+          </div>
+          <button class="btn-primary" style="width:100%;justify-content:center;" onclick="submitForm()">
+            Gửi Yêu Cầu
+            <i class="fas fa-paper-plane"></i>
+          </button>
+          <div class="form-success" id="formSuccess">
+            <i class="fas fa-check-circle" style="margin-right:8px;"></i>
+            Cảm ơn bạn! Chúng tôi sẽ liên hệ trong vòng 24 giờ.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo">AURUM</div>
+        <p class="footer-tagline">Kiến tạo trải nghiệm số đẳng cấp cho thương hiệu của bạn.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-dribbble"></i></a>
+          <a href="#" class="social-btn"><i class="fab fa-behance"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Dịch Vụ</h4>
+        <ul>
+          <li><a href="#">UI/UX Design</a></li>
+          <li><a href="#">Web Development</a></li>
+          <li><a href="#">Mobile App</a></li>
+          <li><a href="#">Brand Identity</a></li>
+          <li><a href="#">Digital Strategy</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Công Ty</h4>
+        <ul>
+          <li><a href="#">Về Chúng Tôi</a></li>
+          <li><a href="#">Portfolio</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Tuyển Dụng</a></li>
+          <li><a href="#">Liên Hệ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Liên Hệ</h4>
+        <ul>
+          <li><a href="#">hello@aurum.studio</a></li>
+          <li><a href="#">+84 28 3823 0000</a></li>
+          <li><a href="#">Quận 1, TP.HCM</a></li>
+          <li><a href="#">Thứ 2 – Thứ 6, 9h–18h</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 AURUM Digital Studio. All rights reserved.</span>
+      <span>Crafted with <span style="color:var(--gold)">♦</span> in Hồ Chí Minh City</span>
+    </div>
+  </footer>
+
+  <script>
+    /* ===========================
+       LOADER
+    =========================== */
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('loader').classList.add('hidden');
+      }, 1800);
+    });
+
+    /* ===========================
+       CUSTOM CURSOR
+    =========================== */
+    const cursor = document.getElementById('cursor');
+    const cursorRing = document.getElementById('cursorRing');
+    let mouseX = 0, mouseY = 0;
+    let ringX = 0, ringY = 0;
+
+    document.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX; mouseY = e.clientY;
+      cursor.style.left = mouseX + 'px';
+      cursor.style.top = mouseY + 'px';
+    });
+
+    // Smooth ring follow
+    function animateRing() {
+      ringX += (mouseX - ringX) * 0.12;
+      ringY += (mouseY - ringY) * 0.12;
+      cursorRing.style.left = ringX + 'px';
+      cursorRing.style.top = ringY + 'px';
+      requestAnimationFrame(animateRing);
+    }
+    animateRing();
+
+    // Hover effect on interactive elements
+    document.querySelectorAll('a, button, .service-card, .portfolio-item, .testimonial-card, .stat-item').forEach(el => {
+      el.addEventListener('mouseenter', () => cursorRing.classList.add('hover'));
+      el.addEventListener('mouseleave', () => cursorRing.classList.remove('hover'));
+    });
+
+    // Hide cursor on mobile
+    if ('ontouchstart' in window) {
+      cursor.style.display = 'none';
+      cursorRing.style.display = 'none';
+    }
+
+    /* ===========================
+       HEADER SCROLL
+    =========================== */
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    /* ===========================
+       MOBILE NAV
+    =========================== */
+    const hamburger = document.getElementById('hamburger');
+    const mobileNav = document.getElementById('mobileNav');
+
+    function toggleMobileNav() {
+      hamburger.classList.toggle('active');
+      mobileNav.classList.toggle('open');
+      document.body.style.overflow = mobileNav.classList.contains('open') ? 'hidden' : '';
+    }
+    function closeMobileNav() {
+      hamburger.classList.remove('active');
+      mobileNav.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    /* ===========================
+       DARK / LIGHT MODE
+    =========================== */
+    const themeBtn = document.getElementById('themeBtn');
+    let isDark = true;
+
+    themeBtn.addEventListener('click', () => {
+      isDark = !isDark;
+      document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+      themeBtn.innerHTML = isDark
+        ? '<i class="fas fa-moon"></i>'
+        : '<i class="fas fa-sun"></i>';
+    });
+
+    /* ===========================
+       SCROLL REVEAL
+    =========================== */
+    const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          // Respect transition-delay set inline
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+    revealEls.forEach(el => observer.observe(el));
+
+    /* ===========================
+       TESTIMONIALS SLIDER
+    =========================== */
+    const track = document.getElementById('testimonialsTrack');
+    const cards = track.querySelectorAll('.testimonial-card');
+    const dotsContainer = document.getElementById('sliderDots');
+    let currentSlide = 0;
+    let slidesPerView = 3;
+    let totalSlides;
+
+    function calcSlider() {
+      if (window.innerWidth <= 768) slidesPerView = 1;
+      else if (window.innerWidth <= 1024) slidesPerView = 2;
+      else slidesPerView = 3;
+      totalSlides = cards.length - slidesPerView + 1;
+      if (currentSlide >= totalSlides) currentSlide = totalSlides - 1;
+      buildDots();
+      goToSlide(currentSlide);
+    }
+
+    function buildDots() {
+      dotsContainer.innerHTML = '';
+      for (let i = 0; i < totalSlides; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'slider-dot' + (i === currentSlide ? ' active' : '');
+        dot.onclick = () => goToSlide(i);
+        dotsContainer.appendChild(dot);
+      }
+    }
+
+    function goToSlide(idx) {
+      currentSlide = Math.max(0, Math.min(idx, totalSlides - 1));
+      const cardWidth = cards[0].offsetWidth + 24;
+      track.style.transform = `translateX(-${currentSlide * cardWidth}px)`;
+      dotsContainer.querySelectorAll('.slider-dot').forEach((d, i) => {
+        d.classList.toggle('active', i === currentSlide);
+      });
+    }
+
+    document.getElementById('sliderPrev').onclick = () => goToSlide(currentSlide - 1);
+    document.getElementById('sliderNext').onclick = () => goToSlide(currentSlide + 1);
+
+    calcSlider();
+    window.addEventListener('resize', calcSlider);
+
+    /* ===========================
+       FORM VALIDATION
+    =========================== */
+    function submitForm() {
+      const name = document.getElementById('fName');
+      const email = document.getElementById('fEmail');
+      const message = document.getElementById('fMessage');
+      let valid = true;
+
+      // Reset
+      [name, email, message].forEach(el => el.classList.remove('error'));
+      document.querySelectorAll('.form-error').forEach(el => el.classList.remove('show'));
+      document.getElementById('formSuccess').classList.remove('show');
+
+      if (!name.value.trim()) {
+        name.classList.add('error');
+        document.getElementById('fNameErr').classList.add('show');
+        valid = false;
+      }
+      if (!email.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
+        email.classList.add('error');
+        document.getElementById('fEmailErr').classList.add('show');
+        valid = false;
+      }
+      if (!message.value.trim()) {
+        message.classList.add('error');
+        document.getElementById('fMessageErr').classList.add('show');
+        valid = false;
+      }
+
+      if (valid) {
+        // Simulate submission
+        document.getElementById('formSuccess').classList.add('show');
+        name.value = ''; email.value = '';
+        document.getElementById('fService').value = '';
+        message.value = '';
+      }
+    }
+
+    /* ===========================
+       PARALLAX (hero bg)
+    =========================== */
+    window.addEventListener('scroll', () => {
+      const sy = window.scrollY;
+      const heroGrid = document.querySelector('.hero-grid');
+      if (heroGrid) heroGrid.style.transform = `translateY(${sy * 0.25}px)`;
+    });
+
+    /* ===========================
+       COUNTER ANIMATION
+    =========================== */
+    function animateCounter(el) {
+      const target = parseInt(el.textContent);
+      const suffix = el.textContent.replace(/[0-9]/g, '');
+      let start = 0;
+      const duration = 1500;
+      const step = target / (duration / 16);
+
+      const counter = setInterval(() => {
+        start += step;
+        if (start >= target) {
+          start = target;
+          clearInterval(counter);
+        }
+        el.textContent = Math.floor(start) + suffix;
+      }, 16);
+    }
+
+    const statsObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.querySelectorAll('.stat-num').forEach(animateCounter);
+          statsObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    const statsSection = document.querySelector('.about-stats');
+    if (statsSection) statsObserver.observe(statsSection);
+  </script>
+</body>
+</html>
