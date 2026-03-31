@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Amore – Trao yêu thương dù cách xa. Dịch vụ cảm xúc cao cấp, lãng mạn và ý nghĩa." />
+  <title>Amore ♡ – Trao Yêu Thương Dù Cách Xa</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:ital,wght@0,300;0,400;0,600;1,300&family=Playfair+Display:ital,wght@0,400;1,400;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    /* =====================
+       VARIABLES
+    ===================== */
+    :root {
+      --pink:      #f9a8c9;
+      --pink-deep: #e8729a;
+      --rose:      #ff6b9d;
+      --mauve:     #c084b8;
+      --lavender:  #d8b4e2;
+      --cream:     #fff8f3;
+      --gold:      #f0c060;
+      --gold-glow: rgba(240,192,96,0.35);
+      --white:     #ffffff;
+      --text:      #4a2040;
+      --text-soft: #8a5070;
+      --text-mute: #b888a0;
+      --bg-grad:   linear-gradient(135deg,#fce4ec 0%,#f8d7e8 30%,#ede7f6 70%,#fce4ec 100%);
+      --card-bg:   rgba(255,255,255,0.65);
+      --glass:     rgba(255,255,255,0.45);
+      --shadow:    0 8px 32px rgba(200,100,140,0.15);
+      --shadow-lg: 0 20px 60px rgba(200,100,140,0.22);
+      --radius:    22px;
+      --radius-sm: 14px;
+      --transition: 0.38s cubic-bezier(.4,0,.2,1);
+      --font-script: 'Great Vibes', cursive;
+      --font-serif:  'Playfair Display', serif;
+      --font-body:   'Nunito', sans-serif;
+    }
+    /* Dark mode */
+    [data-theme="dark"] {
+      --cream:     #1a0d20;
+      --card-bg:   rgba(50,20,60,0.7);
+      --glass:     rgba(60,25,70,0.55);
+      --text:      #f5d0e8;
+      --text-soft: #cc9ab8;
+      --text-mute: #9a6888;
+      --bg-grad:   linear-gradient(135deg,#1a0820 0%,#2a1030 30%,#200828 70%,#1a0820 100%);
+      --shadow:    0 8px 32px rgba(255,100,180,0.12);
+      --shadow-lg: 0 20px 60px rgba(255,100,180,0.18);
+    }
+
+    *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg-grad);
+      background-attachment: fixed;
+      color: var(--text);
+      overflow-x: hidden;
+      transition: background 0.6s, color 0.4s;
+      min-height: 100vh;
+    }
+    ::selection { background: var(--pink); color: #fff; }
+    ::-webkit-scrollbar { width:5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--pink-deep); border-radius:4px; }
+
+    /* =====================
+       ANIMATED BG
+    ===================== */
+    .bg-anim {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      overflow: hidden;
+    }
+    .bg-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.35;
+      animation: blobMove 18s ease-in-out infinite alternate;
+    }
+    .blob1 { width:500px;height:500px; background:radial-gradient(circle,#f9a8c9,transparent); top:-10%;left:-10%; animation-delay:0s; }
+    .blob2 { width:400px;height:400px; background:radial-gradient(circle,#d8b4e2,transparent); bottom:-5%;right:-5%; animation-delay:-6s; }
+    .blob3 { width:350px;height:350px; background:radial-gradient(circle,#ff6b9d55,transparent); top:40%;left:40%; animation-delay:-12s; }
+    @keyframes blobMove {
+      0%   { transform: translate(0,0) scale(1); }
+      50%  { transform: translate(40px,-40px) scale(1.08); }
+      100% { transform: translate(-20px,20px) scale(0.95); }
+    }
+
+    /* =====================
+       LOADER
+    ===================== */
+    #loader {
+      position:fixed; inset:0; z-index:9999;
+      background: var(--bg-grad);
+      display:flex; align-items:center; justify-content:center;
+      flex-direction:column; gap:16px;
+      transition: opacity 0.8s ease, visibility 0.8s;
+    }
+    #loader.hide { opacity:0; visibility:hidden; }
+    .loader-heart {
+      font-size:3.5rem;
+      animation: heartbeat 0.9s ease-in-out infinite;
+      filter: drop-shadow(0 0 18px var(--pink));
+    }
+    .loader-txt {
+      font-family: var(--font-script);
+      font-size:2rem;
+      color: var(--pink-deep);
+      letter-spacing:0.05em;
+    }
+    @keyframes heartbeat {
+      0%,100%{ transform:scale(1); }
+      14%    { transform:scale(1.2); }
+      28%    { transform:scale(1); }
+      42%    { transform:scale(1.15); }
+      56%    { transform:scale(1); }
+    }
+
+    /* =====================
+       FLOATING HEARTS
+    ===================== */
+    #hearts-canvas {
+      position:fixed; inset:0; z-index:1; pointer-events:none;
+    }
+
+    /* =====================
+       HEADER
+    ===================== */
+    header {
+      position:fixed; top:0; left:0; right:0; z-index:1000;
+      padding:18px 60px;
+      display:flex; align-items:center; justify-content:space-between;
+      transition: all var(--transition);
+    }
+    header.glass {
+      background: var(--glass);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(249,168,201,0.25);
+      box-shadow: 0 4px 20px rgba(200,100,140,0.1);
+      padding:12px 60px;
+    }
+    .logo {
+      display:flex; align-items:center; gap:8px;
+      font-family: var(--font-script);
+      font-size:2.2rem;
+      color: var(--pink-deep);
+      filter: drop-shadow(0 2px 8px rgba(232,114,154,0.4));
+      text-decoration:none;
+    }
+    .logo-heart { animation: heartbeat 1.8s ease-in-out infinite; display:inline-block; }
+
+    nav { display:flex; gap:32px; }
+    nav a {
+      font-size:0.82rem;
+      letter-spacing:0.08em;
+      font-weight:600;
+      color: var(--text-soft);
+      text-decoration:none;
+      position:relative;
+      transition: color var(--transition);
+    }
+    nav a::after {
+      content:'';
+      position:absolute; bottom:-4px; left:0;
+      width:0; height:2px;
+      background: var(--rose);
+      border-radius:2px;
+      transition: width var(--transition);
+    }
+    nav a:hover { color: var(--rose); }
+    nav a:hover::after { width:100%; }
+
+    .header-right { display:flex; align-items:center; gap:12px; }
+    .btn-cta-header {
+      padding:10px 22px;
+      background: linear-gradient(135deg, var(--rose), var(--mauve));
+      color:#fff; border:none; border-radius:100px;
+      font-family: var(--font-body); font-size:0.82rem; font-weight:600;
+      cursor:pointer; letter-spacing:0.05em;
+      box-shadow: 0 4px 18px rgba(255,107,157,0.35);
+      transition: all var(--transition);
+      text-decoration:none;
+    }
+    .btn-cta-header:hover { transform:translateY(-2px); box-shadow:0 8px 28px rgba(255,107,157,0.5); }
+
+    .theme-toggle {
+      width:38px; height:38px; border-radius:50%; border:1.5px solid rgba(249,168,201,0.5);
+      background:var(--glass); backdrop-filter:blur(10px);
+      color:var(--text-soft); cursor:pointer; font-size:15px;
+      display:flex; align-items:center; justify-content:center;
+      transition: all var(--transition);
+    }
+    .theme-toggle:hover { border-color:var(--rose); color:var(--rose); }
+
+    .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; }
+    .hamburger span { width:22px;height:2px; background:var(--pink-deep); border-radius:2px; transition:all var(--transition); display:block; }
+    .hamburger.open span:nth-child(1){ transform:rotate(45deg) translate(5px,5px); }
+    .hamburger.open span:nth-child(2){ opacity:0; }
+    .hamburger.open span:nth-child(3){ transform:rotate(-45deg) translate(5px,-5px); }
+
+    .mobile-nav {
+      display:none; position:fixed; inset:0; z-index:998;
+      background:rgba(250,220,235,0.97); backdrop-filter:blur(20px);
+      flex-direction:column; align-items:center; justify-content:center; gap:32px;
+      opacity:0; visibility:hidden; transition:all var(--transition);
+    }
+    [data-theme="dark"] .mobile-nav { background:rgba(30,10,40,0.97); }
+    .mobile-nav.open { opacity:1; visibility:visible; display:flex; }
+    .mobile-nav a { font-family:var(--font-serif); font-size:2rem; font-style:italic; color:var(--text); text-decoration:none; transition:color var(--transition); }
+    .mobile-nav a:hover { color:var(--rose); }
+
+    /* =====================
+       SECTIONS COMMON
+    ===================== */
+    section { position:relative; z-index:2; padding:100px 60px; }
+    .container { max-width:1100px; margin:0 auto; }
+
+    .sec-label {
+      display:inline-flex; align-items:center; gap:8px;
+      font-size:0.72rem; letter-spacing:0.25em; text-transform:uppercase;
+      color:var(--rose); font-weight:700; margin-bottom:12px;
+    }
+    .sec-title {
+      font-family: var(--font-serif);
+      font-size:clamp(2rem,5vw,3.6rem);
+      font-style:italic;
+      color:var(--text); line-height:1.2;
+      margin-bottom:16px;
+    }
+    .sec-sub { font-size:1rem; color:var(--text-soft); line-height:1.8; max-width:520px; }
+
+    /* reveal */
+    .reveal { opacity:0; transform:translateY(36px); transition:opacity 0.75s ease, transform 0.75s ease; }
+    .reveal.vis { opacity:1; transform:translateY(0); }
+    .reveal-l { opacity:0; transform:translateX(-36px); transition:opacity 0.75s ease, transform 0.75s ease; }
+    .reveal-l.vis { opacity:1; transform:translateX(0); }
+    .reveal-r { opacity:0; transform:translateX(36px); transition:opacity 0.75s ease, transform 0.75s ease; }
+    .reveal-r.vis { opacity:1; transform:translateX(0); }
+
+    /* =====================
+       HERO
+    ===================== */
+    .hero {
+      min-height:100vh; display:flex; align-items:center;
+      padding:0 60px; padding-top:90px;
+      text-align:center; flex-direction:column; justify-content:center;
+    }
+    .hero-badge {
+      display:inline-flex; align-items:center; gap:8px;
+      padding:7px 18px;
+      background:var(--card-bg); backdrop-filter:blur(12px);
+      border:1px solid rgba(249,168,201,0.4); border-radius:100px;
+      font-size:0.78rem; color:var(--pink-deep); font-weight:600;
+      letter-spacing:0.1em; margin-bottom:28px;
+      box-shadow:var(--shadow);
+      animation: fadeUp 0.8s ease both;
+    }
+    .hero-badge span { animation: heartbeat 1.4s ease-in-out infinite; display:inline-block; }
+
+    .hero-title {
+      font-family:var(--font-script);
+      font-size:clamp(3.5rem,9vw,8rem);
+      line-height:1.05;
+      margin-bottom:20px;
+      background: linear-gradient(135deg, var(--pink-deep) 0%, var(--mauve) 50%, var(--rose) 100%);
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+      filter: drop-shadow(0 4px 16px rgba(232,114,154,0.3));
+      animation: fadeUp 0.8s 0.15s ease both;
+    }
+    .hero-sub {
+      font-family:var(--font-serif);
+      font-size:clamp(1.1rem,2.5vw,1.5rem);
+      font-style:italic; color:var(--text-soft);
+      max-width:560px; margin:0 auto 36px;
+      animation: fadeUp 0.8s 0.3s ease both;
+    }
+    .hero-actions {
+      display:flex; gap:14px; justify-content:center; flex-wrap:wrap;
+      animation: fadeUp 0.8s 0.45s ease both;
+    }
+    .btn-primary {
+      padding:16px 36px;
+      background:linear-gradient(135deg,var(--rose),var(--mauve));
+      color:#fff; border:none; border-radius:100px;
+      font-family:var(--font-body); font-size:0.9rem; font-weight:700;
+      cursor:pointer; letter-spacing:0.05em;
+      box-shadow:0 6px 24px rgba(255,107,157,0.4);
+      transition:all var(--transition); text-decoration:none;
+      display:inline-flex; align-items:center; gap:8px;
+    }
+    .btn-primary:hover { transform:translateY(-3px); box-shadow:0 12px 36px rgba(255,107,157,0.55); }
+    .btn-outline {
+      padding:16px 36px;
+      background:var(--card-bg); backdrop-filter:blur(12px);
+      color:var(--pink-deep); border:1.5px solid rgba(249,168,201,0.5); border-radius:100px;
+      font-family:var(--font-body); font-size:0.9rem; font-weight:600;
+      cursor:pointer; letter-spacing:0.05em;
+      box-shadow:var(--shadow);
+      transition:all var(--transition); text-decoration:none;
+    }
+    .btn-outline:hover { border-color:var(--rose); color:var(--rose); transform:translateY(-3px); box-shadow:var(--shadow-lg); }
+
+    .hero-scroll {
+      position:absolute; bottom:32px; left:50%; transform:translateX(-50%);
+      display:flex; flex-direction:column; align-items:center; gap:8px;
+      color:var(--text-mute); font-size:0.72rem; letter-spacing:0.15em;
+    }
+    .scroll-dot {
+      width:6px;height:6px; border-radius:50%;
+      background:var(--pink-deep);
+      animation: scrollBounce 1.6s ease-in-out infinite;
+    }
+    @keyframes scrollBounce { 0%,100%{transform:translateY(0);opacity:1} 50%{transform:translateY(8px);opacity:0.4} }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+
+    /* =====================
+       ABOUT LOVE
+    ===================== */
+    .about { background:transparent; }
+    .about-inner {
+      display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:center;
+    }
+    .about-visual {
+      position:relative; display:flex; align-items:center; justify-content:center;
+    }
+    .about-orb {
+      width:380px; height:380px; border-radius:50%;
+      background:radial-gradient(circle at 35% 35%, rgba(249,168,201,0.5) 0%, rgba(216,180,226,0.3) 50%, transparent 75%);
+      border:1px solid rgba(249,168,201,0.3);
+      display:flex; align-items:center; justify-content:center;
+      position:relative;
+      animation: orbPulse 5s ease-in-out infinite;
+    }
+    @keyframes orbPulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.04)} }
+    .about-orb-inner {
+      width:250px; height:250px; border-radius:50%;
+      background:linear-gradient(135deg,rgba(255,107,157,0.2),rgba(192,132,184,0.2));
+      border:1px solid rgba(249,168,201,0.4);
+      display:flex; align-items:center; justify-content:center;
+      font-size:6rem; animation: heartbeat 2s ease-in-out infinite;
+    }
+    .about-float {
+      position:absolute;
+      background:var(--card-bg); backdrop-filter:blur(12px);
+      border:1px solid rgba(249,168,201,0.35); border-radius:16px;
+      padding:12px 16px; font-size:0.78rem;
+      box-shadow:var(--shadow);
+    }
+    .about-float-1 { top:8%; right:-10%; animation:floatY 4s ease-in-out infinite; }
+    .about-float-2 { bottom:10%; left:-8%; animation:floatY 5s 1s ease-in-out infinite; }
+    @keyframes floatY { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+    .about-float strong { display:block; color:var(--pink-deep); font-weight:700; }
+    .about-float span { color:var(--text-mute); }
+
+    .features { display:flex; flex-direction:column; gap:16px; margin-top:32px; }
+    .feature-item {
+      display:flex; gap:14px; align-items:flex-start;
+      padding:16px 18px;
+      background:var(--card-bg); backdrop-filter:blur(12px);
+      border:1px solid rgba(249,168,201,0.25); border-radius:var(--radius-sm);
+      transition:all var(--transition);
+    }
+    .feature-item:hover { border-color:rgba(255,107,157,0.4); transform:translateX(6px); box-shadow:var(--shadow); }
+    .feature-icon { font-size:1.4rem; min-width:28px; }
+    .feature-text h4 { font-size:0.9rem; font-weight:700; color:var(--text); margin-bottom:3px; }
+    .feature-text p { font-size:0.8rem; color:var(--text-mute); }
+
+    /* =====================
+       SERVICES
+    ===================== */
+    .services { }
+    .services-hd { text-align:center; margin-bottom:56px; }
+    .services-hd .sec-sub { margin:0 auto; }
+    .services-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+
+    .service-card {
+      background:var(--card-bg);
+      backdrop-filter:blur(16px);
+      border:1px solid rgba(249,168,201,0.3); border-radius:var(--radius);
+      padding:40px 28px 32px;
+      text-align:center; position:relative; overflow:hidden;
+      transition:all var(--transition); cursor:pointer;
+    }
+    .service-card::before {
+      content:''; position:absolute; inset:0;
+      background:linear-gradient(135deg, rgba(255,107,157,0.05), rgba(216,180,226,0.05));
+      opacity:0; transition:opacity var(--transition);
+    }
+    .service-card:hover { transform:translateY(-8px); box-shadow:var(--shadow-lg); border-color:rgba(255,107,157,0.45); }
+    .service-card:hover::before { opacity:1; }
+    .service-card.featured {
+      background:linear-gradient(135deg,rgba(255,107,157,0.18),rgba(216,180,226,0.18));
+      border-color:rgba(255,107,157,0.5);
+    }
+    .service-badge {
+      position:absolute; top:16px; right:16px;
+      background:linear-gradient(135deg,var(--rose),var(--mauve));
+      color:#fff; font-size:0.65rem; letter-spacing:0.1em;
+      font-weight:700; padding:4px 10px; border-radius:100px;
+      text-transform:uppercase;
+    }
+    .service-emoji {
+      font-size:3.2rem; margin-bottom:16px; display:block;
+      animation: heartbeat 2.5s ease-in-out infinite;
+    }
+    .service-title {
+      font-family:var(--font-serif); font-size:1.35rem; font-style:italic;
+      color:var(--text); margin-bottom:10px;
+    }
+    .service-desc { font-size:0.85rem; color:var(--text-soft); line-height:1.7; margin-bottom:20px; }
+    .service-price {
+      font-family:var(--font-serif); font-size:1.8rem; color:var(--rose);
+      font-weight:400; margin-bottom:20px;
+    }
+    .service-price span { font-size:0.9rem; color:var(--text-mute); font-family:var(--font-body); }
+    .btn-choose {
+      width:100%; padding:13px;
+      background:linear-gradient(135deg,var(--rose),var(--mauve));
+      color:#fff; border:none; border-radius:100px;
+      font-family:var(--font-body); font-size:0.85rem; font-weight:700;
+      cursor:pointer; transition:all var(--transition);
+      box-shadow:0 4px 16px rgba(255,107,157,0.3);
+      display:flex; align-items:center; justify-content:center; gap:6px;
+    }
+    .btn-choose:hover { transform:scale(1.04); box-shadow:0 8px 26px rgba(255,107,157,0.5); }
+
+    /* =====================
+       PRICING
+    ===================== */
+    .pricing { }
+    .pricing-hd { text-align:center; margin-bottom:56px; }
+    .pricing-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+    .pricing-card {
+      background:var(--card-bg); backdrop-filter:blur(16px);
+      border:1px solid rgba(249,168,201,0.3); border-radius:var(--radius);
+      padding:40px 28px; text-align:center; position:relative; overflow:hidden;
+      transition:all var(--transition);
+    }
+    .pricing-card.popular {
+      background:linear-gradient(160deg,rgba(255,107,157,0.15),rgba(216,180,226,0.15));
+      border-color:rgba(255,107,157,0.55);
+      transform:scale(1.04);
+      box-shadow:var(--shadow-lg);
+    }
+    .popular-badge {
+      position:absolute; top:0; left:50%; transform:translateX(-50%);
+      background:linear-gradient(135deg,var(--rose),var(--mauve));
+      color:#fff; font-size:0.7rem; font-weight:700; padding:5px 18px;
+      border-radius:0 0 12px 12px; letter-spacing:0.1em;
+    }
+    .pricing-plan { font-size:0.75rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--rose); font-weight:700; margin-bottom:8px; }
+    .pricing-name { font-family:var(--font-serif); font-size:1.6rem; font-style:italic; margin-bottom:8px; }
+    .pricing-price {
+      font-family:var(--font-serif); font-size:3rem; color:var(--rose); line-height:1;
+      margin-bottom:6px;
+    }
+    .pricing-price sup { font-size:1.2rem; vertical-align:top; margin-top:8px; display:inline-block; }
+    .pricing-period { font-size:0.78rem; color:var(--text-mute); margin-bottom:24px; }
+    .pricing-features { list-style:none; text-align:left; margin-bottom:28px; display:flex; flex-direction:column; gap:10px; }
+    .pricing-features li { display:flex; align-items:center; gap:8px; font-size:0.85rem; color:var(--text-soft); }
+    .pricing-features li .check { color:var(--rose); font-size:0.75rem; }
+    .pricing-features li.dim { color:var(--text-mute); }
+    .pricing-features li.dim .check { color:var(--text-mute); }
+
+    /* =====================
+       HOW IT WORKS
+    ===================== */
+    .how { }
+    .how-hd { text-align:center; margin-bottom:64px; }
+    .how-steps { display:flex; gap:0; position:relative; }
+    .how-steps::before {
+      content:''; position:absolute; top:44px; left:calc(16.666% + 28px); right:calc(16.666% + 28px);
+      height:2px;
+      background:linear-gradient(90deg,var(--pink),var(--mauve));
+      z-index:0;
+    }
+    .how-step {
+      flex:1; text-align:center; position:relative; z-index:1; padding:0 20px;
+    }
+    .how-num {
+      width:88px; height:88px; border-radius:50%;
+      background:var(--card-bg); backdrop-filter:blur(12px);
+      border:2px solid rgba(249,168,201,0.4);
+      display:flex; align-items:center; justify-content:center;
+      font-size:2rem; margin:0 auto 20px;
+      box-shadow:var(--shadow);
+      transition:all var(--transition);
+    }
+    .how-step:hover .how-num { border-color:var(--rose); box-shadow:0 0 24px rgba(255,107,157,0.4); transform:scale(1.08); }
+    .how-step-title { font-family:var(--font-serif); font-size:1.15rem; font-style:italic; margin-bottom:8px; }
+    .how-step-desc { font-size:0.82rem; color:var(--text-mute); line-height:1.7; }
+
+    /* =====================
+       TESTIMONIALS
+    ===================== */
+    .testi { }
+    .testi-hd { text-align:center; margin-bottom:56px; }
+    .testi-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+    .testi-card {
+      background:var(--card-bg); backdrop-filter:blur(16px);
+      border:1px solid rgba(249,168,201,0.3); border-radius:var(--radius);
+      padding:28px; position:relative; overflow:hidden;
+      transition:all var(--transition);
+    }
+    .testi-card:hover { border-color:rgba(255,107,157,0.4); transform:translateY(-6px); box-shadow:var(--shadow-lg); }
+    .testi-quote {
+      font-family:var(--font-serif); font-size:5rem; line-height:1;
+      color:rgba(255,107,157,0.12); position:absolute; top:6px; right:16px;
+    }
+    .testi-stars { display:flex; gap:3px; margin-bottom:14px; color:var(--gold); font-size:0.78rem; }
+    .testi-text { font-size:0.88rem; color:var(--text-soft); line-height:1.8; margin-bottom:20px; font-style:italic; }
+    .testi-author { display:flex; align-items:center; gap:12px; }
+    .testi-av {
+      width:42px; height:42px; border-radius:50%;
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.1rem; flex-shrink:0;
+      border:2px solid rgba(249,168,201,0.4);
+    }
+    .av-a { background:linear-gradient(135deg,#f9a8c9,#e879a0); }
+    .av-b { background:linear-gradient(135deg,#d8b4e2,#a855b5); }
+    .av-c { background:linear-gradient(135deg,#fbbf78,#f59e0b); }
+    .av-d { background:linear-gradient(135deg,#86efac,#22c55e); }
+    .av-e { background:linear-gradient(135deg,#93c5fd,#3b82f6); }
+    .av-f { background:linear-gradient(135deg,#fca5a5,#ef4444); }
+    .testi-name { font-size:0.85rem; font-weight:700; color:var(--text); }
+    .testi-role { font-size:0.72rem; color:var(--text-mute); }
+
+    /* =====================
+       CONTACT
+    ===================== */
+    .contact { }
+    .contact-inner { display:grid; grid-template-columns:1fr 1.3fr; gap:70px; align-items:start; }
+    .contact-info p { font-size:0.95rem; color:var(--text-soft); margin:20px 0 32px; line-height:1.8; }
+    .contact-detail { display:flex; align-items:center; gap:12px; margin-bottom:14px; }
+    .c-icon {
+      width:38px; height:38px; border-radius:12px;
+      background:linear-gradient(135deg,rgba(255,107,157,0.15),rgba(216,180,226,0.15));
+      border:1px solid rgba(249,168,201,0.3);
+      display:flex; align-items:center; justify-content:center;
+      color:var(--rose); font-size:13px; flex-shrink:0;
+    }
+    .c-text { font-size:0.85rem; color:var(--text-soft); }
+
+    .contact-form {
+      background:var(--card-bg); backdrop-filter:blur(20px);
+      border:1px solid rgba(249,168,201,0.3); border-radius:var(--radius);
+      padding:44px;
+    }
+    .form-group { margin-bottom:18px; }
+    .form-group label { display:block; font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--text-mute); font-weight:700; margin-bottom:7px; }
+    .form-group input,
+    .form-group textarea {
+      width:100%; padding:13px 16px;
+      background:rgba(255,255,255,0.35);
+      border:1.5px solid rgba(249,168,201,0.3); border-radius:var(--radius-sm);
+      color:var(--text); font-family:var(--font-body); font-size:0.9rem;
+      outline:none; transition:all var(--transition); resize:none;
+    }
+    [data-theme="dark"] .form-group input,
+    [data-theme="dark"] .form-group textarea { background:rgba(255,255,255,0.07); }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color:var(--rose);
+      box-shadow:0 0 0 3px rgba(255,107,157,0.15);
+      background:rgba(255,255,255,0.55);
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color:var(--text-mute); }
+    .form-group textarea { min-height:110px; }
+    .form-row2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .btn-send {
+      width:100%; padding:15px;
+      background:linear-gradient(135deg,var(--rose),var(--mauve));
+      color:#fff; border:none; border-radius:100px;
+      font-family:var(--font-body); font-size:0.9rem; font-weight:700;
+      cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px;
+      transition:all var(--transition);
+      box-shadow:0 6px 22px rgba(255,107,157,0.35);
+    }
+    .btn-send:hover { transform:translateY(-2px); box-shadow:0 10px 32px rgba(255,107,157,0.5); }
+
+    /* =====================
+       FOOTER
+    ===================== */
+    footer {
+      position:relative; z-index:2;
+      background:var(--glass); backdrop-filter:blur(20px);
+      border-top:1px solid rgba(249,168,201,0.25);
+      padding:60px 60px 28px;
+    }
+    .footer-inner { max-width:1100px; margin:0 auto; display:grid; grid-template-columns:1.6fr 1fr 1fr 1fr; gap:40px; margin-bottom:40px; }
+    .footer-logo { font-family:var(--font-script); font-size:2rem; color:var(--pink-deep); margin-bottom:10px; }
+    .footer-quote {
+      font-family:var(--font-serif); font-style:italic;
+      font-size:0.9rem; color:var(--text-soft); margin-bottom:20px; line-height:1.6;
+    }
+    .footer-socials { display:flex; gap:8px; }
+    .soc-btn {
+      width:36px; height:36px; border-radius:10px;
+      border:1px solid rgba(249,168,201,0.35);
+      background:var(--card-bg); color:var(--text-mute);
+      display:flex; align-items:center; justify-content:center; font-size:13px;
+      transition:all var(--transition); text-decoration:none;
+    }
+    .soc-btn:hover { border-color:var(--rose); color:var(--rose); transform:translateY(-2px); }
+    .footer-col h4 { font-size:0.72rem; letter-spacing:0.15em; text-transform:uppercase; font-weight:700; color:var(--text); margin-bottom:14px; }
+    .footer-col ul { list-style:none; }
+    .footer-col ul li { margin-bottom:8px; }
+    .footer-col ul li a { font-size:0.83rem; color:var(--text-mute); text-decoration:none; transition:color var(--transition); }
+    .footer-col ul li a:hover { color:var(--rose); }
+    .footer-bottom { max-width:1100px; margin:0 auto; padding-top:20px; border-top:1px solid rgba(249,168,201,0.2); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; font-size:0.78rem; color:var(--text-mute); }
+
+    /* =====================
+       POPUP / MODAL
+    ===================== */
+    .modal-overlay {
+      position:fixed; inset:0; z-index:5000;
+      background:rgba(50,0,30,0.55); backdrop-filter:blur(8px);
+      display:flex; align-items:center; justify-content:center;
+      opacity:0; visibility:hidden; transition:all 0.4s;
+    }
+    .modal-overlay.open { opacity:1; visibility:visible; }
+    .modal {
+      background:var(--cream); border-radius:var(--radius);
+      padding:48px 40px; max-width:440px; width:90%;
+      text-align:center; position:relative;
+      box-shadow:0 24px 80px rgba(200,50,100,0.25);
+      transform:scale(0.9) translateY(20px);
+      transition:transform 0.4s cubic-bezier(.34,1.56,.64,1);
+      border:1px solid rgba(249,168,201,0.4);
+    }
+    [data-theme="dark"] .modal { background:#2a0d35; }
+    .modal-overlay.open .modal { transform:scale(1) translateY(0); }
+    .modal-close {
+      position:absolute; top:14px; right:16px;
+      background:none; border:none; font-size:1.2rem;
+      color:var(--text-mute); cursor:pointer; transition:color var(--transition);
+    }
+    .modal-close:hover { color:var(--rose); }
+    .modal-emoji { font-size:4rem; margin-bottom:12px; animation:heartbeat 1.2s ease-in-out infinite; }
+    .modal-title { font-family:var(--font-serif); font-size:1.8rem; font-style:italic; margin-bottom:8px; color:var(--text); }
+    .modal-sub { font-size:0.9rem; color:var(--text-soft); margin-bottom:28px; }
+    .modal-price { font-family:var(--font-serif); font-size:2.2rem; color:var(--rose); margin-bottom:28px; }
+    .modal-actions { display:flex; gap:12px; }
+    .btn-confirm {
+      flex:1; padding:14px;
+      background:linear-gradient(135deg,var(--rose),var(--mauve));
+      color:#fff; border:none; border-radius:100px;
+      font-weight:700; font-size:0.9rem; cursor:pointer;
+      transition:all var(--transition);
+      box-shadow:0 4px 18px rgba(255,107,157,0.4);
+    }
+    .btn-confirm:hover { transform:scale(1.04); }
+    .btn-cancel {
+      flex:1; padding:14px;
+      background:transparent; color:var(--text-soft);
+      border:1.5px solid rgba(249,168,201,0.4); border-radius:100px;
+      font-weight:600; font-size:0.9rem; cursor:pointer;
+      transition:all var(--transition);
+    }
+    .btn-cancel:hover { border-color:var(--rose); color:var(--rose); }
+
+    /* =====================
+       SUCCESS MODAL
+    ===================== */
+    .success-modal {
+      background:var(--cream);
+      border-radius:var(--radius); padding:50px 40px;
+      max-width:420px; width:90%; text-align:center;
+      box-shadow:0 24px 80px rgba(200,50,100,0.25);
+      border:1px solid rgba(249,168,201,0.4);
+      transform:scale(0.9); transition:transform 0.4s cubic-bezier(.34,1.56,.64,1);
+    }
+    [data-theme="dark"] .success-modal { background:#2a0d35; }
+    .modal-overlay.open .success-modal { transform:scale(1); }
+    .success-big { font-size:5rem; margin-bottom:12px; animation:heartbeat 0.8s ease-in-out infinite; }
+    .success-title { font-family:var(--font-script); font-size:3rem; color:var(--pink-deep); margin-bottom:10px; }
+    .success-msg { font-size:0.92rem; color:var(--text-soft); line-height:1.7; margin-bottom:24px; }
+    .btn-done {
+      padding:14px 36px;
+      background:linear-gradient(135deg,var(--rose),var(--mauve));
+      color:#fff; border:none; border-radius:100px;
+      font-weight:700; font-size:0.9rem; cursor:pointer;
+      box-shadow:0 6px 22px rgba(255,107,157,0.4);
+      transition:all var(--transition);
+    }
+    .btn-done:hover { transform:scale(1.04); }
+
+    /* =====================
+       CLICK SPARK HEARTS
+    ===================== */
+    .spark-heart {
+      position:fixed; pointer-events:none; z-index:9000;
+      font-size:1.4rem;
+      animation: sparkFly 1s ease forwards;
+    }
+    @keyframes sparkFly {
+      0%   { opacity:1; transform:translate(0,0) scale(1); }
+      100% { opacity:0; transform:translate(var(--tx),var(--ty)) scale(0.4); }
+    }
+
+    /* =====================
+       RESPONSIVE
+    ===================== */
+    @media (max-width:1024px) {
+      header,header.glass { padding:16px 36px; }
+      section { padding:80px 36px; }
+      footer { padding:50px 36px 24px; }
+      .hero { padding:80px 36px 80px; }
+      .about-inner { grid-template-columns:1fr; gap:40px; }
+      .about-orb { width:280px; height:280px; }
+      .about-orb-inner { width:180px; height:180px; font-size:4.5rem; }
+      .services-grid { grid-template-columns:1fr 1fr; }
+      .pricing-grid { grid-template-columns:1fr; max-width:380px; margin:0 auto; }
+      .pricing-card.popular { transform:scale(1); }
+      .testi-grid { grid-template-columns:1fr 1fr; }
+      .contact-inner { grid-template-columns:1fr; gap:40px; }
+      .footer-inner { grid-template-columns:1fr 1fr; gap:28px; }
+    }
+    @media (max-width:768px) {
+      header,header.glass { padding:14px 20px; }
+      section { padding:60px 20px; }
+      footer { padding:40px 20px 20px; }
+      .hero { padding:80px 20px 60px; }
+      nav,.btn-cta-header { display:none; }
+      .hamburger { display:flex; }
+      .services-grid,.testi-grid { grid-template-columns:1fr; }
+      .how-steps { flex-direction:column; align-items:center; gap:36px; }
+      .how-steps::before { display:none; }
+      .form-row2 { grid-template-columns:1fr; }
+      .footer-inner { grid-template-columns:1fr; }
+      .footer-bottom { flex-direction:column; align-items:flex-start; }
+      .modal-actions { flex-direction:column; }
+      .contact-form { padding:28px; }
+      .about-visual { display:none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ANIMATED BG -->
+<div class="bg-anim">
+  <div class="bg-blob blob1"></div>
+  <div class="bg-blob blob2"></div>
+  <div class="bg-blob blob3"></div>
+</div>
+
+<!-- FLOATING HEARTS CANVAS -->
+<canvas id="hearts-canvas"></canvas>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-heart">💗</div>
+  <div class="loader-txt">Amore</div>
+</div>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#home" onclick="closeMobNav()">Trang Chủ</a>
+  <a href="#about" onclick="closeMobNav()">Về Tình Yêu</a>
+  <a href="#services" onclick="closeMobNav()">Dịch Vụ</a>
+  <a href="#pricing" onclick="closeMobNav()">Bảng Giá</a>
+  <a href="#contact" onclick="closeMobNav()">Liên Hệ</a>
+</div>
+
+<!-- HEADER -->
+<header id="header">
+  <a href="#home" class="logo">
+    <span class="logo-heart">💕</span> Amore
+  </a>
+  <nav>
+    <a href="#home">Trang Chủ</a>
+    <a href="#about">Về Tình Yêu</a>
+    <a href="#services">Dịch Vụ</a>
+    <a href="#pricing">Bảng Giá</a>
+    <a href="#how">Cách Hoạt Động</a>
+    <a href="#contact">Liên Hệ</a>
+  </nav>
+  <div class="header-right">
+    <button class="theme-toggle" id="themeBtn" title="Đổi giao diện">🌙</button>
+    <a href="#services" class="btn-cta-header">💌 Gửi Yêu Thương</a>
+    <div class="hamburger" id="hamburger" onclick="toggleMobNav()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-badge"><span>💗</span> Dịch Vụ Cảm Xúc Cao Cấp · 2024</div>
+  <h1 class="hero-title">Trao Yêu Thương<br/>Dù Cách Xa</h1>
+  <p class="hero-sub">"Khoảng cách không thể ngăn cản một trái tim yêu thương gửi đi sự ấm áp của mình."</p>
+  <div class="hero-actions">
+    <a href="#services" class="btn-primary">💖 Khám Phá Cảm Xúc</a>
+    <a href="#how" class="btn-outline">Tìm Hiểu Thêm</a>
+  </div>
+  <div class="hero-scroll">
+    <span>Cuộn xuống</span>
+    <div class="scroll-dot"></div>
+  </div>
+</section>
+
+<!-- ABOUT LOVE -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-inner">
+      <div class="about-visual reveal-l">
+        <div class="about-orb">
+          <div class="about-orb-inner">💝</div>
+        </div>
+        <div class="about-float about-float-1">
+          <strong>💞 10,000+</strong>
+          <span>Khoảnh khắc được trao</span>
+        </div>
+        <div class="about-float about-float-2">
+          <strong>🌸 98%</strong>
+          <span>Trái tim hạnh phúc</span>
+        </div>
+      </div>
+      <div class="reveal-r">
+        <div class="sec-label">♡ Về Tình Yêu</div>
+        <h2 class="sec-title">Cảm Xúc Là<br/><em>Ngôn Ngữ Chung</em></h2>
+        <p class="sec-sub">Amore tin rằng mọi người đều xứng đáng được yêu thương. Chúng tôi tạo ra không gian để bạn gửi đi những cảm xúc chân thành nhất — dù bạn ở bất kỳ đâu trên thế giới.</p>
+        <div class="features">
+          <div class="feature-item">
+            <div class="feature-icon">🤗</div>
+            <div class="feature-text">
+              <h4>Trải nghiệm chân thực</h4>
+              <p>Mỗi khoảnh khắc được cá nhân hóa theo cảm xúc của bạn</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">🔒</div>
+            <div class="feature-text">
+              <h4>Riêng tư &amp; An toàn</h4>
+              <p>Mọi kết nối cảm xúc đều được bảo mật tuyệt đối</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">🌙</div>
+            <div class="feature-text">
+              <h4>Luôn hiện diện</h4>
+              <p>Yêu thương không có múi giờ — gửi đi bất kỳ lúc nào</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="services-hd reveal">
+      <div class="sec-label">💌 Dịch Vụ Cảm Xúc</div>
+      <h2 class="sec-title">Chọn Khoảnh Khắc<br/><em>Của Bạn</em></h2>
+      <p class="sec-sub">Mỗi dịch vụ là một trải nghiệm cảm xúc được thiết kế tinh tế, để bạn cảm nhận được sự ấm áp thực sự.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal" style="transition-delay:.0s" data-name="Cái Ôm Ấm Áp" data-price="49,000₫" data-emoji="🤗">
+        <div class="service-emoji">🤗</div>
+        <div class="service-title">Cái Ôm Ấm Áp</div>
+        <p class="service-desc">Một cái ôm chân thành gửi đến người bạn yêu thương. Cảm giác an toàn, được che chở và không còn cô đơn.</p>
+        <div class="service-price">49,000₫ <span>/ lần</span></div>
+        <button class="btn-choose" onclick="openModal(this)">💖 Chọn Ngay</button>
+      </div>
+      <div class="service-card featured reveal" style="transition-delay:.1s" data-name="Nắm Tay" data-price="39,000₫" data-emoji="🤝">
+        <div class="service-badge">Phổ biến nhất</div>
+        <div class="service-emoji">🤝</div>
+        <div class="service-title">Nắm Tay</div>
+        <p class="service-desc">Đôi tay nắm chặt nhau truyền đi sức mạnh và tình cảm. Một lời nhắc nhở rằng bạn không bao giờ đơn độc.</p>
+        <div class="service-price">39,000₫ <span>/ lần</span></div>
+        <button class="btn-choose" onclick="openModal(this)">💖 Chọn Ngay</button>
+      </div>
+      <div class="service-card reveal" style="transition-delay:.2s" data-name="Nụ Hôn Nhẹ" data-price="59,000₫" data-emoji="💋">
+        <div class="service-emoji">💋</div>
+        <div class="service-title">Nụ Hôn Nhẹ</div>
+        <p class="service-desc">Một nụ hôn nhẹ lên trán — biểu tượng của sự trân trọng, yêu thương và che chở tinh tế nhất.</p>
+        <div class="service-price">59,000₫ <span>/ lần</span></div>
+        <button class="btn-choose" onclick="openModal(this)">💖 Chọn Ngay</button>
+      </div>
+      <div class="service-card reveal" style="transition-delay:.3s" data-name="Lời Thì Thầm" data-price="29,000₫" data-emoji="🌸">
+        <div class="service-emoji">🌸</div>
+        <div class="service-title">Lời Thì Thầm</div>
+        <p class="service-desc">Một lời yêu thương thì thầm bên tai — nhẹ nhàng như cánh hoa anh đào, đủ để tan chảy mọi lo âu.</p>
+        <div class="service-price">29,000₫ <span>/ lần</span></div>
+        <button class="btn-choose" onclick="openModal(this)">💖 Chọn Ngay</button>
+      </div>
+      <div class="service-card reveal" style="transition-delay:.4s" data-name="Vỗ Vai Động Viên" data-price="35,000₫" data-emoji="🌟">
+        <div class="service-emoji">🌟</div>
+        <div class="service-title">Vỗ Vai Động Viên</div>
+        <p class="service-desc">Một cái vỗ vai đúng lúc, đúng chỗ — tiếp thêm nghị lực để bạn tiếp tục bước đi mạnh mẽ hơn.</p>
+        <div class="service-price">35,000₫ <span>/ lần</span></div>
+        <button class="btn-choose" onclick="openModal(this)">💖 Chọn Ngay</button>
+      </div>
+      <div class="service-card reveal" style="transition-delay:.5s" data-name="Nụ Cười Dịu Dàng" data-price="25,000₫" data-emoji="😊">
+        <div class="service-emoji">😊</div>
+        <div class="service-title">Nụ Cười Dịu Dàng</div>
+        <p class="service-desc">Khi bạn cần một nụ cười chân thành nhất — gửi đi ánh sáng và lan tỏa hạnh phúc đến người thân yêu.</p>
+        <div class="service-price">25,000₫ <span>/ lần</span></div>
+        <button class="btn-choose" onclick="openModal(this)">💖 Chọn Ngay</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="container">
+    <div class="pricing-hd reveal">
+      <div class="sec-label">💎 Bảng Giá</div>
+      <h2 class="sec-title">Gói Yêu Thương<br/><em>Dành Cho Bạn</em></h2>
+      <p class="sec-sub" style="margin:0 auto">Chọn gói phù hợp với cảm xúc bạn muốn trao gửi.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="pricing-card reveal" style="transition-delay:.0s">
+        <div class="pricing-plan">Gói Cơ Bản</div>
+        <div class="pricing-name">Sweet Touch</div>
+        <div class="pricing-price"><sup>₫</sup>99<span style="font-size:1.2rem">K</span></div>
+        <div class="pricing-period">mỗi tháng</div>
+        <ul class="pricing-features">
+          <li><span class="check">♡</span> 5 khoảnh khắc / tháng</li>
+          <li><span class="check">♡</span> Cái ôm &amp; nắm tay</li>
+          <li><span class="check">♡</span> Tin nhắn cảm xúc</li>
+          <li class="dim"><span class="check">○</span> Gói combo đặc biệt</li>
+          <li class="dim"><span class="check">○</span> Ưu tiên hỗ trợ</li>
+        </ul>
+        <button class="btn-choose" onclick="openPricingModal('Sweet Touch','99,000₫/tháng','🌸')">Bắt Đầu</button>
+      </div>
+      <div class="pricing-card popular reveal" style="transition-delay:.15s">
+        <div class="popular-badge">💖 Phổ biến nhất</div>
+        <div class="pricing-plan">Gói Yêu Thương</div>
+        <div class="pricing-name">Love Package</div>
+        <div class="pricing-price"><sup>₫</sup>199<span style="font-size:1.2rem">K</span></div>
+        <div class="pricing-period">mỗi tháng</div>
+        <ul class="pricing-features">
+          <li><span class="check">♡</span> 15 khoảnh khắc / tháng</li>
+          <li><span class="check">♡</span> Tất cả dịch vụ cảm xúc</li>
+          <li><span class="check">♡</span> Tin nhắn cá nhân hóa</li>
+          <li><span class="check">♡</span> Combo đặc biệt</li>
+          <li class="dim"><span class="check">○</span> Hỗ trợ 24/7</li>
+        </ul>
+        <button class="btn-choose" onclick="openPricingModal('Love Package','199,000₫/tháng','💝')">Chọn Gói Này</button>
+      </div>
+      <div class="pricing-card reveal" style="transition-delay:.3s">
+        <div class="pricing-plan">Gói Vô Hạn</div>
+        <div class="pricing-name">Eternal Love</div>
+        <div class="pricing-price"><sup>₫</sup>349<span style="font-size:1.2rem">K</span></div>
+        <div class="pricing-period">mỗi tháng</div>
+        <ul class="pricing-features">
+          <li><span class="check">♡</span> Không giới hạn khoảnh khắc</li>
+          <li><span class="check">♡</span> Tất cả dịch vụ cao cấp</li>
+          <li><span class="check">♡</span> Trải nghiệm cá nhân hóa</li>
+          <li><span class="check">♡</span> Combo đặc biệt mỗi tuần</li>
+          <li><span class="check">♡</span> Hỗ trợ ưu tiên 24/7</li>
+        </ul>
+        <button class="btn-choose" onclick="openPricingModal('Eternal Love','349,000₫/tháng','💎')">Nâng Cấp Ngay</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="container">
+    <div class="how-hd reveal">
+      <div class="sec-label">🌟 Cách Hoạt Động</div>
+      <h2 class="sec-title">Chỉ 3 Bước<br/><em>Đơn Giản</em></h2>
+    </div>
+    <div class="how-steps">
+      <div class="how-step reveal" style="transition-delay:.0s">
+        <div class="how-num">💝</div>
+        <div class="how-step-title">Chọn Cảm Xúc</div>
+        <p class="how-step-desc">Duyệt qua bộ sưu tập cảm xúc của chúng tôi và chọn khoảnh khắc bạn muốn trao gửi.</p>
+      </div>
+      <div class="how-step reveal" style="transition-delay:.2s">
+        <div class="how-num">💳</div>
+        <div class="how-step-title">Xác Nhận</div>
+        <p class="how-step-desc">Xác nhận lựa chọn và hoàn tất trong vài giây — đơn giản và an toàn tuyệt đối.</p>
+      </div>
+      <div class="how-step reveal" style="transition-delay:.4s">
+        <div class="how-num">✨</div>
+        <div class="how-step-title">Cảm Nhận Yêu Thương</div>
+        <p class="how-step-desc">Nhận ngay trải nghiệm cảm xúc đặc biệt kèm thông điệp chân thành từ trái tim.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi" id="testimonials">
+  <div class="container">
+    <div class="testi-hd reveal">
+      <div class="sec-label">💬 Cảm Nhận</div>
+      <h2 class="sec-title">Những Trái Tim<br/><em>Hạnh Phúc</em></h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal" style="transition-delay:.0s">
+        <div class="testi-quote">"</div>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Lần đầu tôi dùng Amore để gửi một cái ôm cho mẹ khi không thể về nhà. Mẹ đã khóc vì xúc động. Cảm ơn Amore đã giúp tôi trao đi tình yêu thương."</p>
+        <div class="testi-author">
+          <div class="testi-av av-a">🌸</div>
+          <div><div class="testi-name">Nguyễn Thùy Linh</div><div class="testi-role">Sinh viên xa nhà · Hà Nội</div></div>
+        </div>
+      </div>
+      <div class="testi-card reveal" style="transition-delay:.1s">
+        <div class="testi-quote">"</div>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Dịch vụ 'Nụ hôn nhẹ' đã giúp tôi và người yêu cảm thấy gần nhau hơn dù đang long distance. Những khoảnh khắc nhỏ bé nhưng vô cùng ý nghĩa."</p>
+        <div class="testi-author">
+          <div class="testi-av av-b">💜</div>
+          <div><div class="testi-name">Trần Minh Quân</div><div class="testi-role">Kỹ sư · TP.HCM</div></div>
+        </div>
+      </div>
+      <div class="testi-card reveal" style="transition-delay:.2s">
+        <div class="testi-quote">"</div>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Tôi đặt gói 'Vỗ Vai Động Viên' cho người bạn thân đang trải qua giai đoạn khó khăn. Cô ấy nói đó là điều ý nghĩa nhất ai đó đã làm cho cô ấy."</p>
+        <div class="testi-author">
+          <div class="testi-av av-c">🌟</div>
+          <div><div class="testi-name">Lê Phương Anh</div><div class="testi-role">Thiết kế viên · Đà Nẵng</div></div>
+        </div>
+      </div>
+      <div class="testi-card reveal" style="transition-delay:.3s">
+        <div class="testi-quote">"</div>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Giao diện đẹp như mơ, trải nghiệm mượt mà. Tôi đã đặt Love Package và thật sự không thể cưỡng lại được sự ấm áp mà Amore mang lại."</p>
+        <div class="testi-author">
+          <div class="testi-av av-d">💚</div>
+          <div><div class="testi-name">Võ Hoàng Nam</div><div class="testi-role">Doanh nhân · Cần Thơ</div></div>
+        </div>
+      </div>
+      <div class="testi-card reveal" style="transition-delay:.4s">
+        <div class="testi-quote">"</div>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Mỗi sáng tôi gửi một 'Nụ Cười Dịu Dàng' cho chồng đang công tác xa. Anh ấy nói ngày nào cũng được nghe tiếng chuông nhắc nhở về tình yêu."</p>
+        <div class="testi-author">
+          <div class="testi-av av-e">💙</div>
+          <div><div class="testi-name">Phạm Hồng Vân</div><div class="testi-role">Giáo viên · Hải Phòng</div></div>
+        </div>
+      </div>
+      <div class="testi-card reveal" style="transition-delay:.5s">
+        <div class="testi-quote">"</div>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Concept độc đáo, ý tưởng tuyệt vời! Đây là lần đầu tiên tôi thấy một dịch vụ thực sự hiểu được giá trị của cảm xúc con người."</p>
+        <div class="testi-author">
+          <div class="testi-av av-f">❤️</div>
+          <div><div class="testi-name">Đỗ Thanh Tùng</div><div class="testi-role">Blogger · TP.HCM</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-inner">
+      <div class="reveal-l">
+        <div class="sec-label">💌 Liên Hệ</div>
+        <h2 class="sec-title">Hãy Nói Chuyện<br/><em>Với Chúng Tôi</em></h2>
+        <p class="contact-info">Bạn có câu hỏi về dịch vụ? Muốn hợp tác? Hay đơn giản chỉ muốn chia sẻ câu chuyện tình yêu của mình — chúng tôi luôn lắng nghe.</p>
+        <div class="contact-detail">
+          <div class="c-icon"><i class="fas fa-envelope"></i></div>
+          <div class="c-text">hello@amore.love</div>
+        </div>
+        <div class="contact-detail">
+          <div class="c-icon"><i class="fas fa-heart"></i></div>
+          <div class="c-text">+84 (0) 28 1234 5678</div>
+        </div>
+        <div class="contact-detail">
+          <div class="c-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div class="c-text">Quận 1, TP. Hồ Chí Minh, Việt Nam</div>
+        </div>
+      </div>
+      <div class="reveal-r">
+        <div class="contact-form">
+          <div class="form-row2">
+            <div class="form-group">
+              <label>Tên của bạn</label>
+              <input type="text" placeholder="Nguyễn Văn A" />
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" placeholder="email@example.com" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Chủ đề</label>
+            <input type="text" placeholder="Tôi muốn tìm hiểu về..." />
+          </div>
+          <div class="form-group">
+            <label>Lời nhắn yêu thương</label>
+            <textarea placeholder="Hãy chia sẻ với chúng tôi..."></textarea>
+          </div>
+          <button class="btn-send" onclick="sendContact(this)">
+            <span>💌 Gửi Yêu Thương</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">♡ Amore</div>
+      <p class="footer-quote">"Yêu thương không cần lý do — chỉ cần một trái tim sẵn sàng trao đi."</p>
+      <div class="footer-socials">
+        <a href="#" class="soc-btn"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="soc-btn"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="soc-btn"><i class="fab fa-tiktok"></i></a>
+        <a href="#" class="soc-btn"><i class="fab fa-pinterest"></i></a>
+        <a href="#" class="soc-btn"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Dịch Vụ</h4>
+      <ul>
+        <li><a href="#">Cái Ôm Ấm Áp</a></li>
+        <li><a href="#">Nắm Tay</a></li>
+        <li><a href="#">Nụ Hôn Nhẹ</a></li>
+        <li><a href="#">Lời Thì Thầm</a></li>
+        <li><a href="#">Combo Đặc Biệt</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Khám Phá</h4>
+      <ul>
+        <li><a href="#">Blog Tình Yêu</a></li>
+        <li><a href="#">Câu Chuyện</a></li>
+        <li><a href="#">Về Chúng Tôi</a></li>
+        <li><a href="#">Tuyển Dụng</a></li>
+        <li><a href="#">Báo Chí</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Hỗ Trợ</h4>
+      <ul>
+        <li><a href="#">Câu Hỏi Thường Gặp</a></li>
+        <li><a href="#">Chính Sách</a></li>
+        <li><a href="#">Điều Khoản</a></li>
+        <li><a href="#">Liên Hệ</a></li>
+        <li><a href="#">Quà Tặng</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 Amore ♡ – Trao yêu thương dù cách xa. All rights reserved.</span>
+    <span>Made with 💗 in Việt Nam</span>
+  </div>
+</footer>
+
+<!-- CONFIRM MODAL -->
+<div class="modal-overlay" id="confirmModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('confirmModal')">✕</button>
+    <div class="modal-emoji" id="modalEmoji">💖</div>
+    <div class="modal-title" id="modalTitle">Cái Ôm Ấm Áp</div>
+    <p class="modal-sub">Bạn đang chuẩn bị trao đi một khoảnh khắc đặc biệt ✨</p>
+    <div class="modal-price" id="modalPrice">49,000₫</div>
+    <div class="modal-actions">
+      <button class="btn-confirm" onclick="confirmPurchase()">💝 Xác Nhận Ngay</button>
+      <button class="btn-cancel" onclick="closeModal('confirmModal')">Huỷ</button>
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div class="modal-overlay" id="successModal">
+  <div class="success-modal">
+    <div class="success-big" id="successEmoji">💖</div>
+    <div class="success-title">Yêu thương đã được gửi đi!</div>
+    <p class="success-msg">Khoảnh khắc ấm áp của bạn đang trên đường đến trái tim người nhận. Cảm ơn bạn đã lan tỏa yêu thương! 🌸✨</p>
+    <button class="btn-done" onclick="closeModal('successModal')">💕 Tuyệt Vời!</button>
+  </div>
+</div>
+
+<script>
+  /* =====================
+     LOADER
+  ===================== */
+  window.addEventListener('load', () => {
+    setTimeout(() => document.getElementById('loader').classList.add('hide'), 1600);
+  });
+
+  /* =====================
+     FLOATING HEARTS CANVAS
+  ===================== */
+  const canvas = document.getElementById('hearts-canvas');
+  const ctx = canvas.getContext('2d');
+  let hearts = [];
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+
+  const HEART_CHARS = ['♡','♥','💕','💗','💖','💝'];
+
+  function spawnHeart() {
+    hearts.push({
+      x: Math.random() * canvas.width,
+      y: canvas.height + 20,
+      char: HEART_CHARS[Math.floor(Math.random() * HEART_CHARS.length)],
+      size: Math.random() * 16 + 10,
+      speed: Math.random() * 0.8 + 0.4,
+      drift: (Math.random() - 0.5) * 0.5,
+      opacity: Math.random() * 0.35 + 0.08,
+      wobble: Math.random() * Math.PI * 2,
+      wobbleSpeed: (Math.random() - 0.5) * 0.04,
+    });
+  }
+
+  function drawHearts() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    hearts = hearts.filter(h => h.y > -30);
+    hearts.forEach(h => {
+      h.y -= h.speed;
+      h.x += h.drift + Math.sin(h.wobble) * 0.4;
+      h.wobble += h.wobbleSpeed;
+      ctx.globalAlpha = h.opacity;
+      ctx.font = `${h.size}px serif`;
+      ctx.fillText(h.char, h.x, h.y);
+    });
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(drawHearts);
+  }
+  setInterval(spawnHeart, 600);
+  drawHearts();
+
+  /* =====================
+     CLICK SPARK HEARTS
+  ===================== */
+  document.addEventListener('click', (e) => {
+    const chars = ['💕','💗','💖','🌸','✨'];
+    for (let i = 0; i < 5; i++) {
+      const el = document.createElement('div');
+      el.className = 'spark-heart';
+      el.textContent = chars[Math.floor(Math.random() * chars.length)];
+      const tx = (Math.random() - 0.5) * 80;
+      const ty = -(Math.random() * 80 + 30);
+      el.style.cssText = `left:${e.clientX - 10}px;top:${e.clientY - 10}px;--tx:${tx}px;--ty:${ty}px;font-size:${Math.random()*14+10}px;animation-delay:${i*0.06}s`;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 1100);
+    }
+  });
+
+  /* =====================
+     HEADER SCROLL
+  ===================== */
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('glass', window.scrollY > 50);
+  });
+
+  /* =====================
+     MOBILE NAV
+  ===================== */
+  const hamburger = document.getElementById('hamburger');
+  const mobileNav = document.getElementById('mobileNav');
+  function toggleMobNav() {
+    hamburger.classList.toggle('open');
+    mobileNav.classList.toggle('open');
+    document.body.style.overflow = mobileNav.classList.contains('open') ? 'hidden' : '';
+  }
+  function closeMobNav() {
+    hamburger.classList.remove('open');
+    mobileNav.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  /* =====================
+     DARK MODE
+  ===================== */
+  const themeBtn = document.getElementById('themeBtn');
+  let dark = false;
+  themeBtn.addEventListener('click', () => {
+    dark = !dark;
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    themeBtn.textContent = dark ? '☀️' : '🌙';
+  });
+
+  /* =====================
+     SCROLL REVEAL
+  ===================== */
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+  document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach(el => io.observe(el));
+
+  /* =====================
+     MODAL LOGIC
+  ===================== */
+  let currentEmoji = '💖';
+
+  function openModal(btn) {
+    const card = btn.closest('[data-name]');
+    document.getElementById('modalTitle').textContent = card.dataset.name;
+    document.getElementById('modalPrice').textContent = card.dataset.price;
+    const emoji = card.dataset.emoji || '💖';
+    document.getElementById('modalEmoji').textContent = emoji;
+    currentEmoji = emoji;
+    document.getElementById('confirmModal').classList.add('open');
+  }
+
+  function openPricingModal(name, price, emoji) {
+    document.getElementById('modalTitle').textContent = name;
+    document.getElementById('modalPrice').textContent = price;
+    document.getElementById('modalEmoji').textContent = emoji;
+    currentEmoji = emoji;
+    document.getElementById('confirmModal').classList.add('open');
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('open');
+  }
+
+  function confirmPurchase() {
+    closeModal('confirmModal');
+    document.getElementById('successEmoji').textContent = currentEmoji;
+    document.getElementById('successModal').classList.add('open');
+    // Launch burst of hearts
+    launchHeartBurst();
+  }
+
+  function launchHeartBurst() {
+    const chars = ['💕','💗','💖','💝','🌸','✨','🎀'];
+    for (let i = 0; i < 18; i++) {
+      setTimeout(() => {
+        const el = document.createElement('div');
+        el.className = 'spark-heart';
+        const x = window.innerWidth / 2 + (Math.random() - 0.5) * 200;
+        const y = window.innerHeight / 2 + (Math.random() - 0.5) * 150;
+        const tx = (Math.random() - 0.5) * 200;
+        const ty = -(Math.random() * 200 + 50);
+        el.textContent = chars[Math.floor(Math.random() * chars.length)];
+        el.style.cssText = `left:${x}px;top:${y}px;--tx:${tx}px;--ty:${ty}px;font-size:${Math.random()*20+16}px;`;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1200);
+      }, i * 60);
+    }
+  }
+
+  // Close modal on backdrop click
+  document.querySelectorAll('.modal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) overlay.classList.remove('open');
+    });
+  });
+
+  /* =====================
+     CONTACT SEND
+  ===================== */
+  function sendContact(btn) {
+    btn.innerHTML = '💗 Đã gửi thành công!';
+    btn.style.background = 'linear-gradient(135deg,#2ecc71,#27ae60)';
+    setTimeout(() => {
+      btn.innerHTML = '<span>💌 Gửi Yêu Thương</span>';
+      btn.style.background = '';
+    }, 3000);
+  }
+
+  /* =====================
+     SMOOTH PARALLAX BG
+  ===================== */
+  let scrollY = 0;
+  window.addEventListener('scroll', () => { scrollY = window.scrollY; });
+  function parallax() {
+    document.querySelectorAll('.bg-blob').forEach((b, i) => {
+      const speed = [0.06, 0.04, 0.08][i];
+      b.style.transform = `translateY(${scrollY * speed}px) scale(${1 + i * 0.02})`;
+    });
+    requestAnimationFrame(parallax);
+  }
+  parallax();
+</script>
+</body>
+</html>
